@@ -1,5 +1,5 @@
 #!/bin/bash
-
+#zodat ik kan committen
 # Locatie van je lokale 'dist' map
 LOCAL_DIST_PATH="C:\Users\remco\Desktop\buurtbuddy\dist"
 
