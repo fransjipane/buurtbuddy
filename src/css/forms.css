@@ -1,0 +1,16 @@
+body {
+    background-image: url(../img/backgroundPattern.png);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    min-width: 100vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 0;
+}
+
+header {
+   visibility: hidden;
+}

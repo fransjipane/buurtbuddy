@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/styles.css" />
+    <link rel="stylesheet" href="../css/forms.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="../img/Logo.png" />
+    <script type="module" src="../js/formValidator.js"></script>
+    <title>Aanmelden</title>
+  </head>
+  <body>
+    <header></header>
+    <main>
+      <div class="container">
+        <form action="#" id="aanmeldenForm" class="account" novalidate>
+          <div class="text">
+            <a href="../" class="back-button">terug</a>
+            <h1 id="registerTitle">Aanmelden</h1>
+            <p>Vul je gegevens in om een account te maken</p>
+          </div>
+          <div class="summary-container">
+          </div>
+          <div>
+            <label for="voornaam">
+              <span class="field-label">Voornaam</span>
+            </label>
+            <input
+              type="text"
+              name="voornaam"
+              id="voornaam"
+              required
+              autofocus
+              tabindex="0"
+              autocomplete="given-name"
+            />
+          </div>
+          <div>
+            <label for="naam">
+              <span class="field-label">Naam</span>
+            </label>
+            <input
+              type="text"
+              name="naam"
+              id="naam"
+              required
+              autocomplete="family-name"
+            />
+          </div>
+
+          <div>
+            <label for="email">
+              <span class="field-label">E-mail</span>
+            </label>
+            <input
+              type="email"
+              name="email"
+              id="email"
+              required
+              autocomplete="email"
+            />
+          </div>
+
+          <div class="double-fields">
+            <div>
+              <label for="straat">
+                <span class="field-label">Straat</span>
+              </label>
+              <input
+                type="text"
+                name="straat"
+                id="straat"
+                required
+                autocomplete="street-address"
+              />
+            </div>
+            <div id="container-housenr">
+              <label for="huisnummer">
+                <span class="field-label">Huisnr</span>
+              </label>
+              <input type="text" name="huisnummer" id="huisnummer" required />
+            </div>
+          </div>
+
+          <div class="double-fields">
+            <div>
+              <label for="gemeente">
+                <span class="field-label">Gemeente</span>
+              </label>
+              <input type="text" name="gemeente" id="gemeente" required />
+            </div>
+            <div>
+              <label for="postcode">
+                <span class="field-label">Postcode</span>
+              </label>
+              <input type="text" name="postcode" id="postcode" required />
+            </div>
+          </div>
+
+          <div>
+            <label for="wachtwoord">
+              <span class="field-label">Wachtwoord</span>
+            </label>
+            <input type="password" name="wachtwoord" id="wachtwoord" required />
+          </div>
+
+          <div>
+            <label for="bevestig-wachtwoord">
+              <span class="field-label">Bevestig wachtwoord</span>
+            </label>
+            <input
+              type="password"
+              name="bevestig-wachtwoord"
+              id="bevestig-wachtwoord"
+              required
+            />
+          </div>
+
+          <div class="submit-row">
+            <div>
+              <input type="checkbox" name="gegevens" id="gegevens" />
+              <label for="gegevens"
+                ><span class="field-label"
+                  >Ik ga akkoord dat mijn gegevens worden opgeslagen</span
+                ></label
+              >
+            </div>
+            <div>
+              <button type="submit" href="./login.html">Bevestig</button>
+            </div>
+          </div>
+          <div class="container-redirect">
+            <a href="./login.html" class="redirect">Heb je al een account? Log in!</a>
+        </div>
+        </form>
+      </div>
+    </main>
+    <footer></footer>
+  </body>
+</html>
