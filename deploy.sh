@@ -16,4 +16,4 @@ cp -r "$LOCAL_DIST_PATH" "$PLESK_DIST_PATH"
 # Geef eventuele feedback
 echo "Deployed 'dist' directory to Plesk server."
 
-chmod +x .//deploy.sh
+chmod +x ./deploy.sh
