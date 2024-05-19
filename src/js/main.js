@@ -8,10 +8,10 @@
   }
   function removeButton() {
     const button = document.querySelector(".intro .callToAction");
-    const section = document.querySelector(".intro");
+    const introContainer = document.querySelector(".intro .container");
     if (button) {
       button.parentNode.removeChild(button);
-      section.appendChild(button);
+      introContainer.appendChild(button);
     }
   }
 

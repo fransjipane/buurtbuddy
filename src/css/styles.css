@@ -12,8 +12,8 @@
   --bg-light: #f8f8f8;
   --gray-accent: #efefef;
   --error: #ff0000;
-  --error-text: #CE0000;
-  --error-bg: #FCE7E7;
+  --error-text: #ce0000;
+  --error-bg: #fce7e7;
 }
 
 body {
@@ -304,14 +304,14 @@ h2 {
   width: fit-content;
 }
 
-.back-button:hover::before  {
-  margin-right: .3rem;
+.back-button:hover::before {
+  margin-right: 0.3rem;
 }
 
 .back-button::before {
   content: url(../img/ArrowLeftShort.svg);
   margin-top: 0.1rem;
-  transition: margin-right ease-in-out .3s;
+  transition: margin-right ease-in-out 0.3s;
 }
 
 #registerTitle::after {
@@ -372,7 +372,8 @@ input:not(button, input[type="checkbox"]):focus {
   width: fit-content;
 }
 
-button {
+nav button,
+form button {
   background-color: var(--accent);
   padding: 0.7rem 2rem;
   color: var(--bg-light);
@@ -383,8 +384,10 @@ button {
   font-weight: 400;
 }
 
-button:hover,
-button:focus-visible {
+nav button:hover,
+nav button:focus-visible,
+form button:hover,
+form button:focus-visible {
   background-color: var(--accent-hover);
   cursor: pointer;
 }
@@ -407,7 +410,7 @@ form .redirect:hover {
 }
 
 .summary-container {
-  background-color:  var(--error-bg);
+  background-color: var(--error-bg);
 }
 
 .field-error {
@@ -424,7 +427,7 @@ form .redirect:hover {
 
 .errorSummary p {
   margin: 1rem;
-  font-size: .9rem;
+  font-size: 0.9rem;
   text-decoration: underline;
   font-weight: 600;
   color: var(--error-text);
@@ -435,6 +438,115 @@ form input.invalid {
   border-color: var(--error);
 }
 
+header {
+  position: relative;
+}
+
+header .hamburger-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.hamburger {
+  background: none;
+  border: none;
+  outline: none;
+  display: inline-flex;
+  width: fit-content;
+  height: fit-content;
+}
+
+.hamburger:hover {
+  cursor: pointer;
+}
+
+.hamburger-container .content {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 1.5rem;
+  position: relative;
+}
+
+.icon span {
+  display: block;
+  position: absolute;
+  height: 3px;
+  width: 100%;
+  border-radius: 3px;
+  background-color: var(--text-color);
+  transition: transform 0.4s, opacity 0.4s;
+}
+
+.icon span:nth-child(1) {
+  top: 0;
+}
+
+.icon span:nth-child(2) {
+  top: 10px;
+}
+
+.icon span:nth-child(3) {
+  top: 20px;
+}
+
+.menu-open .icon span:nth-child(1) {
+  transform: translateY(10px) rotate(45deg);
+}
+
+.menu-open .icon span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-open .icon span:nth-child(3) {
+  transform: translateY(-10px) rotate(-45deg);
+}
+
+header button span:last-child:not(.icon span:last-child) {
+  margin-left: 0.5rem;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+
+.hamburger-container nav {
+  display: none;
+}
+
+.menu-open nav {
+  display: block;
+}
+
+.hamburger-container nav ul {
+  padding: 0;
+  list-style-type: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.hamburger-container .nav-link {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  text-decoration: underline;
+}
+
+.hamburger-container .nav-link:hover,
+.hamburger-container .nav-link:focus-visible {
+  text-decoration: none;
+  background: none;
+  color: var(--accent);
+}
 @media (min-width: 48em) {
   /* tablet */
   .intro .container {
@@ -476,15 +588,54 @@ form input.invalid {
   }
 }
 
-@media (min-width: 72rem) {
+@media (min-width: 65rem) {
   /* desktop */
-  .container {
-    max-width: 68vw;
+    
+  header .hamburger-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .hamburger-container nav {
+    display: flex;
+    align-items: center;
+    height: fit-content;
+    animation: none;
+  }
+  
+  #menu {
+    display: none;
+  }
+
+  nav li a:not(a.active):hover::before,
+  nav li a:not(a.active):focus-visible::before {
+    transform: translate(-1.5rem, -1rem);
+  }
+
+  .hamburger-container nav ul {
+    display: flex;
+    width: 100%;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    margin: 2rem auto 0 auto;
+    gap: 2rem;
+    margin: 0;
+  }
+
+  header .content {
+    max-width: fit-content;
   }
 }
 
 @media (min-width: 95rem) {
   /* story */
+  .container {
+    max-width: 68vw;
+  }
+  
   .story .container {
     display: flex;
     flex-direction: column;
