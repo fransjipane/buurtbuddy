@@ -40,6 +40,17 @@ section {
   background-color: var(--gray-accent);
 }
 
+.sr-only {
+    clip: rect(1px, 1px, 1px, 1px);
+    clip-path: inset(50%);
+    height: 1px;
+    width: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+}
+
 p,
 h1,
 h2,
@@ -547,6 +558,48 @@ header button span:last-child:not(.icon span:last-child) {
   background: none;
   color: var(--accent);
 }
+
+.search-bar {
+  display: flex;
+  width: 80%;
+  max-width: 20rem;
+  min-width: 20%;
+  margin: 0 1rem;
+}
+
+.search-bar form {
+  display: flex;
+  position: relative;
+  width: 100%;
+}
+
+.search-bar form input[type="search"] {
+  margin: 0;
+  border: 2px solid var(--text-color);
+  width: 100%;
+}
+
+.search-bar form button {
+  position: absolute;
+  right: 0;
+  width: 3rem;
+  background-color: transparent;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+#search-icon {
+  color: var(--text-color);
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 300;
+}
+
 @media (min-width: 48em) {
   /* tablet */
   .intro .container {
@@ -590,12 +643,20 @@ header button span:last-child:not(.icon span:last-child) {
 
 @media (min-width: 65rem) {
   /* desktop */
+
+  .feature-cards ul li h3 {
+    font-size: 1.5rem
+  }
     
   header .hamburger-container {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
+  }
+
+  .hamburger-container .content {
+    width: 40%;
   }
 
   .hamburger-container nav {
@@ -625,8 +686,8 @@ header button span:last-child:not(.icon span:last-child) {
     margin: 0;
   }
 
-  header .content {
-    max-width: fit-content;
+  .search-bar {
+    max-width: 25rem;
   }
 }
 
@@ -652,6 +713,7 @@ header button span:last-child:not(.icon span:last-child) {
 
   .story p {
     width: 50%;
+    font-size: 1.2rem;
   }
 
   .story img {
