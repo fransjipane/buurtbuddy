@@ -32,7 +32,7 @@ img {
   object-fit: cover;
 }
 
-section {
+section:not(.intro) {
   padding: 2.5rem 0;
 }
 
@@ -119,6 +119,10 @@ header a:last-child {
 header a:last-child:hover {
   color: var(--bg-light);
   background-color: var(--accent);
+}
+
+.intro {
+  padding-bottom: 2.25rem;
 }
 
 .intro .container {
@@ -449,9 +453,6 @@ form input.invalid {
   border-color: var(--error);
 }
 
-header {
-  position: relative;
-}
 
 header .hamburger-container {
   display: flex;
@@ -598,6 +599,18 @@ header button span:last-child:not(.icon span:last-child) {
   margin: 0;
   font-size: 1.4rem;
   font-weight: 300;
+}
+
+/* Buddy list view */
+
+.title-filter-sort {
+  display: flex;
+  flex-direction: row;
+  height: fit-content;
+}
+
+h1 {
+  font-size: 1.5rem;
 }
 
 @media (min-width: 48em) {
