@@ -41,14 +41,14 @@ section:not(.intro) {
 }
 
 .sr-only {
-    clip: rect(1px, 1px, 1px, 1px);
-    clip-path: inset(50%);
-    height: 1px;
-    width: 1px;
-    margin: -1px;
-    overflow: hidden;
-    padding: 0;
-    position: absolute;
+  clip: rect(1px, 1px, 1px, 1px);
+  clip-path: inset(50%);
+  height: 1px;
+  width: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
 }
 
 p,
@@ -453,7 +453,6 @@ form input.invalid {
   border-color: var(--error);
 }
 
-
 header .hamburger-container {
   display: flex;
   flex-direction: column;
@@ -593,7 +592,6 @@ header button span:last-child:not(.icon span:last-child) {
   justify-content: center;
 }
 
-
 #search-icon {
   color: var(--text-color);
   margin: 0;
@@ -605,12 +603,146 @@ header button span:last-child:not(.icon span:last-child) {
 
 .title-filter-sort {
   display: flex;
-  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  height: fit-content;
+  margin-top: 2rem;
+}
+
+.filter-sort {
   height: fit-content;
 }
 
 h1 {
-  font-size: 1.5rem;
+  font-size: clamp(1.5rem, 5vw, 1.9rem);
+  margin: 0;
+  font-weight: 500;
+}
+
+.view-switch {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  margin: 1rem auto;
+  padding: 0.4rem;
+  background-color: transparent;
+  color: var(--text-color);
+  border: 2px solid var(--accent);
+  font-weight: 600;
+}
+
+.view-switch:hover {
+  background-color: var(--accent);
+  color: var(--bg-light);
+}
+
+.container .buddys {
+  position: relative;
+}
+
+ul.buddy-cards {
+  list-style-type: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  overflow: wrap;
+  gap: 2rem;
+}
+
+.buddy-cards li {
+  padding: 1rem;
+  border-radius: 2.7rem;
+  border: 5px solid var(--accent);
+  box-shadow: 0px 18px 0px 0px var(--accent);
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 30rem;
+  position: relative;
+  transition: background-color ease-in-out .3s;
+}
+
+.buddy-cards li:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.buddy-cards li .info {
+  display: flex;
+  flex-direction: column;
+  width: 90%;
+}
+
+.buddy-cards li .info div {
+  padding: 0.5rem 0;
+}
+
+.buddy-cards li .info div:nth-child(2) {
+  display: flex;
+  flex-direction: column;
+}
+
+.buddy-cards li .info div:nth-child(2),
+.buddy-cards li .info div:nth-child(3) {
+  border-bottom: 1px solid var(--input-border);
+  border-width: 70%;
+}
+
+.buddy-cards li .info h2 {
+  text-align: left;
+  font-size: 1.4rem;
+  margin: 0;
+}
+
+.buddy-cards .label {
+  font-weight: 500;
+}
+
+.buddy-cards .label:first-child {
+  margin-bottom: 0.2rem;
+}
+
+.buddy-cards .photo-link {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.buddy-cards li .read-more {
+  background-color: transparent;
+  color: var(--accent);
+  font-weight: 500;
+  z-index: 5;
+  text-decoration: underline;
+  margin-bottom: .5rem;
+}
+
+.buddy-cards li .read-more:hover {
+  text-decoration: none;
+}
+
+.overlay-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  text-indent: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  background-color: transparent;
+  max-width: 100%;
+  border-radius: 2.7rem;
+}
+
+.overlay-link:hover {
+  background-color: transparent;
+}
+
+.buddy-cards li figure {
+  max-height: 70%;
 }
 
 @media (min-width: 48em) {
@@ -652,15 +784,19 @@ h1 {
   .account {
     padding: 2rem;
   }
+
+  .buddy-cards li {
+    padding: 1.5rem;
+  }
 }
 
 @media (min-width: 65rem) {
   /* desktop */
 
   .feature-cards ul li h3 {
-    font-size: 1.5rem
+    font-size: 1.5rem;
   }
-    
+
   header .hamburger-container {
     display: flex;
     flex-direction: row;
@@ -678,7 +814,7 @@ h1 {
     height: fit-content;
     animation: none;
   }
-  
+
   #menu {
     display: none;
   }
@@ -702,6 +838,10 @@ h1 {
   .search-bar {
     max-width: 25rem;
   }
+
+  ul.buddy-cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 @media (min-width: 95rem) {
@@ -709,7 +849,7 @@ h1 {
   .container {
     max-width: 68vw;
   }
-  
+
   .story .container {
     display: flex;
     flex-direction: column;
