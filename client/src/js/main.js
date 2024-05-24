@@ -1,5 +1,4 @@
-"use strict";
-(function() {
+
     // responsive intro button
   function addButton() {
     const textDiv = document.querySelector(".intro .text");
@@ -23,7 +22,5 @@
 
   window.onload = checkScreenWidth;
   window.addEventListener("resize", checkScreenWidth);
-
-})();
 
 

@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="format-detection" content="telephone=no">
     <link
       href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.css"
       rel="stylesheet"
@@ -18,9 +19,9 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
     />
-    <link rel="icon" href="../../img/Logo.png" />
-    <script src="../../js/main.js" defer></script>
-    <script src="../../js/hamburger.mjs" defer></script>
+    <link rel="icon" href="/img/Logo.png" />
+    <script src="/js/main.js" type="module"></script>
+    <script src="/js/hamburger.js" type="module"></script>
     <title>Buurtbuddy</title>
   </head>
   <body>
@@ -51,14 +52,14 @@
         </div>
         <nav>
           <ul>
-            <li><a class="nav-link" href="../../babbelmuur/">Babbelmuur</a></li>
+            <li><a class="nav-link" href="/babbelmuur/">Babbelmuur</a></li>
             <li><a class="nav-link" href="./">Zoek een Buurtbuddy</a></li>
             <li>
-              <a class="nav-link" href="../../mijn-afspraken/"
+              <a class="nav-link" href="/mijn-afspraken/"
                 >Mijn afspraken</a
               >
             </li>
-            <li><a class="nav-link" href="../../">Uitloggen</a></li>
+            <li><a class="nav-link" href="/">Uitloggen</a></li>
           </ul>
         </nav>
       </div>
@@ -70,7 +71,7 @@
             <h1>
               Zoek een Buddy
             </h1>
-            <a href="../kaartweergave/" class="view-switch">Bekijk in kaartweergave</a>
+            <a href="/buddys/kaartweergave/" class="view-switch">Bekijk in kaartweergave</a>
             <div class="filter-sort">
               <span>filter</span>
               <span>sorteer</span>
