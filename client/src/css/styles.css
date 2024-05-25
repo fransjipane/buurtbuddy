@@ -786,6 +786,14 @@ ul.buddy-cards,
   display: flex;
 }
 
+#map a {
+  max-width: 100%;
+}
+
+#map div {
+  margin: 0;
+}
+
 #map a:not(.leaflet-control-zoom-in,.leaflet-control-zoom-out) {
   background-color: transparent;
 }
@@ -796,14 +804,13 @@ ul.buddy-cards,
   height: 100%;
   justify-content: center;
   align-items: center;
-  background-color: rgba(0, 0, 0, 0.3);
+  background-color: rgba(0, 0, 0, 0.1);
   z-index: 1000;
 }
 .overlay-content {
   max-width: 100%;
   max-height: 100%;
-  padding: 20px;
-  color: white;
+  padding: 1.4rem;
   text-align: center;
 }
 
