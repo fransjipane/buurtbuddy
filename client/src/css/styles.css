@@ -121,7 +121,7 @@ header a:last-child:hover {
   background-color: var(--accent);
 }
 
-section div:first-child:not(.intro div:first-child), .appointments h1 {
+section div:first-child:not(.intro div:first-child, .name, #map div), .appointments h1 {
   margin-bottom: 2rem;
 }
 
@@ -680,6 +680,10 @@ ul.buddy-cards,
   transition: background-color ease-in-out 0.3s;
 }
 
+ul.buddy-cards li .info .name {
+  margin: 0;
+}
+
 .buddy-cards li:hover {
   background-color: rgba(0, 0, 0, 0.05);
 }
@@ -788,10 +792,6 @@ ul.buddy-cards,
 
 #map a {
   max-width: 100%;
-}
-
-#map div {
-  margin: 0;
 }
 
 #map a:not(.leaflet-control-zoom-in,.leaflet-control-zoom-out) {
