@@ -430,12 +430,19 @@ form .redirect:hover {
 
 .summary-container {
   background-color: var(--error-bg);
+  padding: 0 1.3rem;
+}
+
+.summary-container h2 {
+  font-size: 1.3rem;
+  margin: 1rem 0;
+  text-align: left;
 }
 
 .field-error {
   color: var(--error);
   position: absolute;
-  right: -5px;
+  right: -.6rem;
 }
 
 .errorSummary {
@@ -445,7 +452,7 @@ form .redirect:hover {
 }
 
 .errorSummary p {
-  margin: 1rem;
+  margin: 1rem 0;
   font-size: 0.9rem;
   text-decoration: underline;
   font-weight: 600;

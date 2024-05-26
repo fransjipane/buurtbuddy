@@ -79,10 +79,14 @@ export class FormValidator {
 
   showSummary() {
     const summaryContainer = document.querySelector("form .summary-container");
+    summaryContainer.setAttribute("role", "group");
+    summaryContainer.setAttribute("tabindex", "1");
+    summaryContainer.focus();
+    const summaryHeader = document.createElement("h2");
+    summaryHeader.textContent = "Er is een probleem";
+    summaryContainer.appendChild(summaryHeader);
     const summaryList = document.createElement("ul");
     summaryContainer.appendChild(summaryList);
-    summaryContainer.style.padding = ".5rem";
-    summaryContainer.style.margin = "0 0 1rem 0";
     this.errors.forEach((error) => {
       const summaryListItem = document.createElement("li");
       const summaryText = document.createElement("p");
@@ -95,8 +99,10 @@ export class FormValidator {
 
   resetSummary() {
     const summaryList = document.querySelector(".errorSummary");
+    const summaryHeader = document.querySelector(".summary-container h2")
     if (!summaryList) return;
     summaryList.remove();
+    summaryHeader.remove();
   }
 
   onSubmit(event) {
