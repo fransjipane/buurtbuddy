@@ -30,6 +30,7 @@ export default defineConfig({
         mijn_afspraken: resolve(__dirname, 'src/mijn-afspraken/index.html'),
         kaartweergave: resolve(__dirname, 'src/buddys/kaartweergave/index.html'),
         lijstweergave: resolve(__dirname, 'src/buddys/lijstweergave/index.html'),
+        buddy: resolve(__dirname, 'src/buddys/buddy/index.html')
       },
     },
   },

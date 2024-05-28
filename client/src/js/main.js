@@ -1,11 +1,11 @@
 
     // responsive intro button
-  function addButton() {
+  const addButton = function() {
     const textDiv = document.querySelector(".intro .text");
     const button = document.querySelector(".intro .callToAction");
     textDiv.appendChild(button);
   }
-  function removeButton() {
+  const removeButton = function() {
     const button = document.querySelector(".intro .callToAction");
     const introContainer = document.querySelector(".intro .container");
     if (button) {
@@ -14,7 +14,7 @@
     }
   }
 
-  function checkScreenWidth() {
+  const checkScreenWidth = function() {
     if (window.matchMedia("(min-width: 48em)").matches) {
       addButton();
     } else removeButton();

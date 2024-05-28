@@ -121,10 +121,6 @@ header a:last-child:hover {
   background-color: var(--accent);
 }
 
-section div:first-child:not(.intro div:first-child, .name, #map div), .appointments h1 {
-  margin-bottom: 2rem;
-}
-
 .intro {
   padding: 2.25rem 0;
 }
@@ -442,7 +438,7 @@ form .redirect:hover {
 .field-error {
   color: var(--error);
   position: absolute;
-  right: -.6rem;
+  right: -0.6rem;
 }
 
 .errorSummary {
@@ -612,6 +608,10 @@ header button span:last-child:not(.icon span:last-child) {
 
 /* Buddy list view */
 
+.text h1, .title-newMessage, .title-filter-sort {
+  margin-bottom: 1.5rem;
+}
+
 .title-filter-sort {
   display: flex;
   justify-content: space-between;
@@ -654,7 +654,8 @@ h1 {
   position: relative;
 }
 
-.buddys, .messages {
+.buddys,
+.messages {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -698,7 +699,7 @@ ul.buddy-cards li .info .name {
 .buddy-cards li .info {
   display: flex;
   flex-direction: column;
-  width: 90%;
+  width: 100%;
 }
 
 .buddy-cards li .info div {
@@ -734,6 +735,8 @@ ul.buddy-cards li .info .name {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  align-items: end;
+  width: 55%;
 }
 
 .buddy-cards li .read-more {
@@ -767,8 +770,10 @@ ul.buddy-cards li .info .name {
   background-color: transparent;
 }
 
-.buddy-cards li figure {
-  max-height: 70%;
+.buddy-cards figure {
+  max-height: 8rem;
+  max-width: 7rem;
+  box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
 }
 
 /* Buddy map view */
@@ -779,20 +784,21 @@ ul.buddy-cards li .info .name {
 
 .container-map .buddys-map {
   position: relative;
-  height: 100%; 
+  height: 100%;
   width: 100%;
   padding-top: 4.2rem;
 }
-.title-alert h1, .title-alert p {
-  margin: .5rem;
+.title-alert h1,
+.title-alert p {
+  margin: 0.5rem;
 }
 
 .title-alert p {
-  margin-bottom: 0
+  margin-bottom: 0;
 }
 
-#map { 
-  height: 100%; 
+#map {
+  height: 100%;
   width: 100%;
   display: flex;
 }
@@ -801,7 +807,7 @@ ul.buddy-cards li .info .name {
   max-width: 100%;
 }
 
-#map a:not(.leaflet-control-zoom-in,.leaflet-control-zoom-out) {
+#map a:not(.leaflet-control-zoom-in, .leaflet-control-zoom-out) {
   background-color: transparent;
 }
 
@@ -831,7 +837,7 @@ ul.buddy-cards li .info .name {
 }
 
 .appointments h1,
-.messages h1{
+.messages h1 {
   text-align: center;
 }
 
@@ -860,9 +866,9 @@ ul.buddy-cards li .info .name {
 }
 
 .appointments ul li h2,
- .appointments ul li p,
- .messages ul li h2,
- .messages ul li p {
+.appointments ul li p,
+.messages ul li h2,
+.messages ul li p {
   padding: 1.5rem 0;
   margin: 0;
   width: 100%;
@@ -879,7 +885,7 @@ ul.buddy-cards li .info .name {
   background-color: transparent;
   color: var(--accent);
   font-weight: 600;
-  transition: color ease-in-out .3s;
+  transition: color ease-in-out 0.3s;
 }
 
 .appointments ul li a:hover {
@@ -920,9 +926,9 @@ ul.buddy-cards li .info .name {
   align-items: center;
   font-weight: 600;
   box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
-  gap: .7rem;
-  padding: .6rem 1.2rem;
-  transition: background-color ease-in-out .3s;
+  gap: 0.7rem;
+  padding: 0.6rem 1.2rem;
+  transition: background-color ease-in-out 0.3s;
 }
 
 .newMessage:hover {
@@ -932,6 +938,116 @@ ul.buddy-cards li .info .name {
 
 .newMessage::before {
   content: url("/img/messageIcon.svg");
+}
+
+/* buddy detail page*/
+
+.container .buddy {
+  border-radius: 2.8rem;
+  background: var(--bg-light);
+  box-shadow: 0px 8px 19.5px 0px rgba(0, 0, 0, 0.3);
+  margin: 2rem 0;
+  padding: 0;
+}
+
+.buddy h1 {
+  color: var(--accent);
+  font-weight: 600;
+  margin: 0 0 .5rem 0;
+}
+
+.buddy h2 {
+  margin: 0 0 1rem 0;
+}
+
+.buddy p {
+  margin: 0;
+}
+
+.buddy-info,
+.details,
+.button-container {
+  padding: 0 1.5rem;
+}
+
+.buddy .about-buddy {
+  font-weight: 600;
+  color: var(--text-color);
+  font-size: 1.2rem;
+  text-align: left;
+}
+
+div.info-img {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.buddy .buddy-info  {
+  text-align: left;
+  margin: 1.2rem 0;
+}
+
+.buddy .buddy-image {
+  height: 17rem;
+  border-top-left-radius: 2.8rem;
+  border-top-right-radius: 2.8rem;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-image: url(../img/buddy-picture.png);
+}
+
+.details > div > div {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  width: 50%;
+}
+
+.details > div {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+}
+
+.details h3 {
+  margin: 1rem 0 .3rem 0;
+  font-size: 1.05rem;
+}
+
+.button-container {
+  margin-top: 1.3rem;
+  padding-bottom: 1.3rem;
+}
+
+.button-container button {
+  background-color: var(--accent);
+  border: none;
+  width: 100%;
+  padding: .8rem 0;
+  color: var(--bg-light);
+  border-radius: 2.25rem;
+  font-weight: 600;
+  box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+  transition: background-color ease-in-out .3s;  
+}
+
+.button-container button:hover {
+  background-color: var(--accent-hover);
+  cursor: pointer;
+}
+
+.details > div:first-child {
+  border-top: 1px solid var(--input-border);
+}
+
+.buddy-image figure {
+  display: none;
+}
+
+.container-buddy {
+  display: flex;
+  justify-content: center;
 }
 
 @media (min-width: 48em) {
@@ -990,7 +1106,7 @@ ul.buddy-cards li .info .name {
   }
 
   .appointments ul li h2,
- .appointments ul li p {
+  .appointments ul li p {
     padding: 0;
   }
 
@@ -1017,6 +1133,76 @@ ul.buddy-cards li .info .name {
     right: 0;
   }
 
+  div.info-img {
+    flex-direction: row;
+    justify-content: space-between;
+    max-height: 40%;
+    margin-bottom: 2rem;
+  }
+  
+  .buddy .buddy-info {
+    width: 70%;
+  }
+
+  .buddy .buddy-image {
+    height: 50%;
+    width: 20%;
+    border-radius: unset;
+    background-image: none;
+    overflow: hidden;
+    height: unset;
+  }
+
+  .buddy-info, .details, .button-container {
+    padding: 0;
+  }
+
+  .container .buddy {
+    padding: 1.5rem;
+    max-width: 50rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .buddy-image figure {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .buddy-image figure img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .details {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+  }
+
+  .details > div:first-child {
+    border: unset;
+    border-right: 1px solid var(--input-border);
+  }
+
+  .details > div {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .details > div > div {
+    width: 100%;
+  }
+
+  .button-container {
+    display: flex;
+    justify-content: center;
+    margin-top: auto;
+    width: 60%;
+  }
 }
 
 @media (min-width: 65rem) {

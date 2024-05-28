@@ -81,12 +81,17 @@ export class FormValidator {
     const summaryContainer = document.querySelector("form .summary-container");
     summaryContainer.setAttribute("role", "group");
     summaryContainer.setAttribute("tabindex", "1");
+    summaryContainer.setAttribute("aria-labelledby","errorSummary-heading")
     summaryContainer.focus();
+
     const summaryHeader = document.createElement("h2");
     summaryHeader.textContent = "Er is een probleem";
+    summaryHeader.id = "errorSummary-heading"
     summaryContainer.appendChild(summaryHeader);
+
     const summaryList = document.createElement("ul");
     summaryContainer.appendChild(summaryList);
+
     this.errors.forEach((error) => {
       const summaryListItem = document.createElement("li");
       const summaryText = document.createElement("p");
