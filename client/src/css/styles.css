@@ -1,36 +1,5 @@
-*,
-*::after,
-*::before {
-  box-sizing: border-box;
-}
-
-:root {
-  --accent: #0139ef;
-  --accent-hover: #3563f7;
-  --input-border: #9b9b9b;
-  --text-color: #151515;
-  --bg-light: #f8f8f8;
-  --gray-accent: #efefef;
-  --error: #ff0000;
-  --error-text: #ce0000;
-  --error-bg: #fce7e7;
-}
-
-body {
-  font-family: "Inter", sans-serif;
-  margin: 0;
-  background-color: var(--bg-light);
-}
-
-figure {
-  margin: 0;
-}
-
-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
+@import url(./variables.css);
+@import url(./buddys.css);
 
 section:not(.intro) {
   padding: 2.5rem 0;
@@ -38,17 +7,6 @@ section:not(.intro) {
 
 .even-section {
   background-color: var(--gray-accent);
-}
-
-.sr-only {
-  clip: rect(1px, 1px, 1px, 1px);
-  clip-path: inset(50%);
-  height: 1px;
-  width: 1px;
-  margin: -1px;
-  overflow: hidden;
-  padding: 0;
-  position: absolute;
 }
 
 p,
@@ -566,6 +524,7 @@ header button span:last-child:not(.icon span:last-child) {
   color: var(--accent);
 }
 
+
 .search-bar {
   display: flex;
   width: 80%;
@@ -650,131 +609,6 @@ h1 {
   color: var(--bg-light);
 }
 
-.container .buddys {
-  position: relative;
-}
-
-.buddys,
-.messages {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-ul.buddy-cards,
-.messages ul {
-  list-style-type: none;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-  overflow: wrap;
-  gap: 2rem;
-  margin: 0;
-  width: 100%;
-}
-
-.buddy-cards li {
-  padding: 1rem;
-  border-radius: 2.7rem;
-  border: 5px solid var(--accent);
-  box-shadow: 0px 18px 0px 0px var(--accent);
-  display: flex;
-  flex-direction: row;
-  gap: 1rem;
-  justify-content: space-between;
-  width: 100%;
-  max-width: 30rem;
-  position: relative;
-  transition: background-color ease-in-out 0.3s;
-}
-
-ul.buddy-cards li .info .name {
-  margin: 0;
-}
-
-.buddy-cards li:hover {
-  background-color: rgba(0, 0, 0, 0.05);
-}
-
-.buddy-cards li .info {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-}
-
-.buddy-cards li .info div {
-  padding: 0.5rem 0;
-}
-
-.buddy-cards li .info div:nth-child(2) {
-  display: flex;
-  flex-direction: column;
-}
-
-.buddy-cards li .info div:nth-child(2),
-.buddy-cards li .info div:nth-child(3) {
-  border-bottom: 1px solid var(--input-border);
-  border-width: 70%;
-}
-
-.buddy-cards li .info h2 {
-  text-align: left;
-  font-size: 1.4rem;
-  margin: 0;
-}
-
-.buddy-cards .label {
-  font-weight: 500;
-}
-
-.buddy-cards .label:first-child {
-  margin-bottom: 0.2rem;
-}
-
-.buddy-cards .photo-link {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: end;
-  width: 55%;
-}
-
-.buddy-cards li .read-more {
-  background-color: transparent;
-  color: var(--accent);
-  font-weight: 500;
-  z-index: 5;
-  text-decoration: underline;
-  margin-bottom: 0.5rem;
-}
-
-.buddy-cards li .read-more:hover {
-  text-decoration: none;
-}
-
-.overlay-link {
-  position: absolute;
-  top: 0;
-  left: 0;
-  bottom: 0;
-  right: 0;
-  text-indent: 100%;
-  overflow: hidden;
-  white-space: nowrap;
-  background-color: transparent;
-  max-width: 100%;
-  border-radius: 2.7rem;
-}
-
-.overlay-link:hover {
-  background-color: transparent;
-}
-
-.buddy-cards figure {
-  max-height: 8rem;
-  max-width: 7rem;
-  box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
-}
 
 /* Buddy map view */
 

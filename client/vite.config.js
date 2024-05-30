@@ -1,5 +1,5 @@
 import { defineConfig } from 'vite';
-import { resolve } from 'path';
+import { dirname, resolve } from 'path';
 
 export default defineConfig({
   // omdat index.html, entry point van de app, nu in 'src' zit
@@ -30,7 +30,8 @@ export default defineConfig({
         mijn_afspraken: resolve(__dirname, 'src/mijn-afspraken/index.html'),
         kaartweergave: resolve(__dirname, 'src/buddys/kaartweergave/index.html'),
         lijstweergave: resolve(__dirname, 'src/buddys/lijstweergave/index.html'),
-        buddy: resolve(__dirname, 'src/buddys/buddy/index.html')
+        buddy: resolve(__dirname, 'src/buddys/buddy/index.html'),
+        admin: resolve(__dirname, 'src/admin/index.html')
       },
     },
   },
