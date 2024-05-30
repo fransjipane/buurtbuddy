@@ -304,3 +304,9 @@ footer p{
     height: 100vh;
 }
 }
+
+@media (min-width: 65rem) {
+    #buddyForm {
+        max-width: 30%;
+    }
+}
