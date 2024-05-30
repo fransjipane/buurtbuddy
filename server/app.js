@@ -1,7 +1,9 @@
-import express from "express"
+import express from "express";
+import morgan from "morgan";
+import cors from "cors";
 
-const app = express()
+const app = express();
 
-app.use(express.json())
-
-app.listen(3000, () => console.log(`listening on http://localhost:3000`))
+app.use(cors());
+app.use(morgan("combined"));
+app.use(express.json());
