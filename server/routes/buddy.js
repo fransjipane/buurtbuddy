@@ -1,11 +1,11 @@
 import express from "express";
-/* import .... from '../controllers/buddy.js';
-import ... from '../middleware/buddyValidator.js'; */
-
+import { getBuddys } from '../controllers/buddy.js';
+/* import ... from '../middleware/buddyValidator.js';
+ */
 const buddyRouter = express.Router();
 
-buddyRouter.route("/");
-/*     .get()
-    .post()
- */
+buddyRouter.route("/")
+        .get(getBuddys);
+        /* .post(addBuddy) */
+
 export default buddyRouter;

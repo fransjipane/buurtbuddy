@@ -31,7 +31,8 @@ export default defineConfig({
         kaartweergave: resolve(__dirname, 'src/buddys/kaartweergave/index.html'),
         lijstweergave: resolve(__dirname, 'src/buddys/lijstweergave/index.html'),
         buddy: resolve(__dirname, 'src/buddys/buddy/index.html'),
-        admin: resolve(__dirname, 'src/admin/index.html')
+        admin: resolve(__dirname, 'src/admin/index.html'),
+        addbuddy: resolve(__dirname, "src/admin/addbuddy/index.html")
       },
     },
   },

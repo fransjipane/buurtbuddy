@@ -164,7 +164,7 @@ h2 {
 }
 
 #buddyForm {
-    width: 50%;
+    width: 100%;
 }
 
 #buddyForm div,
@@ -297,6 +297,9 @@ footer p{
             padding: 1rem 1.5rem;
         }
     }
+    #buddyForm {
+      max-width: 30%;
+  }
 
     
 .menu-open:not(header.menu-open) {
