@@ -1,10 +1,8 @@
 import { FormValidator } from "../js/formValidator";
 
 const form = document.querySelector("#buddyForm");
-console.log(form)
 
 const formValidator = new FormValidator(form);
-console.log(formValidator)
 
 formValidator.addValidator({
   name: "voornaam",

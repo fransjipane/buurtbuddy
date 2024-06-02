@@ -202,16 +202,24 @@ h2 {
 
 label:not(.submit-row label) {
   font-weight: 500;
-  margin-bottom: 0.5rem;
 }
 
-input:not(button) {
+input:not(button, #afbeelding), select {
   font-size: 1rem;
   height: 2rem;
   border-radius: 1.25rem;
   border: 1px solid var(--input-border);
-  margin: .2rem 0 .5rem;
+  margin-top: .2rem;
   padding-left: 0.5rem;
+}
+
+#afbeelding {
+  margin-top: .2rem;
+}
+
+select {
+  background-color: var(--bg-light);
+  border-radius: unset;
 }
 
 input:not(button):focus {
@@ -231,6 +239,12 @@ form button {
   transition: all ease-in-out 0.3s;
   width: 100%;
   font-weight: 400;
+}
+
+form div:not(.double-fields) {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: .5rem;
 }
 
 form button:hover,
