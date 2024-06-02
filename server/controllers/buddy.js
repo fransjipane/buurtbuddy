@@ -1,8 +1,38 @@
 import { pool } from '../db.js'
 
 export const getBuddys = async (req, res) => {
-    const query = 'SELECT * FROM buddys';
-    const values = ["vnaam", "naam", "beschrijving", "leeftijd", "straat", "huisnummer", "gemeente", "postcode", "type", "buddy_sinds", "afbeelding"];
+    const { search, filter, sort } = req.query;
+    
+    // Basis SQL-query om alle buddies op te halen
+    let query = 'SELECT vnaam, naam, beschrijving, leeftijd, straat, huisnummer, gemeente, postcode, type, buddy_sinds, afbeelding FROM buddys';
+    let values = [];
+    let conditions = [];
+
+    // Zoekparameter
+    if (search) {
+        conditions.push('(vnaam LIKE ? OR naam LIKE ?)');
+        values.push(`%${search}%`, `%${search}%`);
+    }
+
+    // Type filter
+    if (filter) {
+        const typeValues = filter.split(',');
+        const typeConditions = typeValues.map(() => 'type = ?').join(' OR ');
+        conditions.push(`(${typeConditions})`);
+        values.push(...typeValues);
+    }
+
+    // Voeg WHERE clausule toe als er voorwaarden zijn
+    if (conditions.length > 0) {
+        query += ' WHERE ' + conditions.join(' AND ');
+    }
+
+    // Sorteeroptie
+    if (sort === 'name_asc') {
+        query += ' ORDER BY vnaam ASC, naam ASC';
+    } else if (sort === 'name_desc') {
+        query += ' ORDER BY vnaam DESC, naam DESC';
+    }
     try {
         const [result] = await pool.execute(query,values)
         res.status(200).json({

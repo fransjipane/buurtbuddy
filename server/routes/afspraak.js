@@ -1,11 +1,10 @@
 import express from 'express';
-/* import .... from '../controllers/afspraak.js';
-import ... from '../middleware/afspraakValidator.js'; */
-
+import {getAfspraken} from '../controllers/afspraak.js';
+/* import ... from '../middleware/afspraakValidator.js';
+ */
 const afspraakRouter = express.Router();
 
 afspraakRouter.route('/')
-/*     .get()
+    .get(getAfspraken)
     .post()
- */
 export default afspraakRouter;
