@@ -42,13 +42,13 @@ formValidator.addValidator({
   formValidator.addValidator({
     name: "beschrijving",
     method: (field) => field.value.trim().length > 0,
-    message: "Beschrijving is verplicht.",
+    message: "Beschrijving is een verplicht veld",
 });
 
 formValidator.addValidator({
   name: "beschrijving",
   method: (field) => field.value.length <= 350,
-  message: "Beschrijving mag maximaal 350 tekens bevatten.",
+  message: "Beschrijving mag maximaal 350 tekens bevatten",
 });
 
 formValidator.addValidator({
@@ -65,7 +65,7 @@ formValidator.addValidator({
       const fileExtension = field.files[0].name.split('.').pop().toLowerCase();
       return allowedExtensions.includes(fileExtension);
   },
-  message: "Alleen bestanden van het type jpg of png zijn toegestaan.",
+  message: "Alleen bestanden van het type jpg of png zijn toegestaan",
 });
 
 

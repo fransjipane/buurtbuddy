@@ -323,7 +323,7 @@ footer p {
     }
   }
   #buddyForm {
-    max-width: 30%;
+    max-width: 60%;
   }
 
   .menu-open:not(header.menu-open) {
@@ -333,6 +333,12 @@ footer p {
 }
 
 @media (min-width: 65rem) {
+  #buddyForm {
+    max-width: 40%;
+  }
+}
+
+@media (min-width: 95rem) {
   #buddyForm {
     max-width: 30%;
   }
