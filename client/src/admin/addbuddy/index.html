@@ -29,13 +29,13 @@
         <ul>
           <li>
             <a class="nav-link" href="/admin/">Home</a>
-        </li>
+          </li>
           <li>
             <a class="nav-link" href="/admin/addbuddy/">Buddy toevoegen</a>
-        </li>
+          </li>
           <li>
             <a class="nav-link" href="/">Uitloggen</a>
-        </li>
+          </li>
         </ul>
       </nav>
     </div>
@@ -55,119 +55,116 @@
       </header>
       <main>
         <form action="#" id="buddyForm" novalidate>
-            <div class="text">
-              <h2 id="registerTitle">Voeg een buddy toe</h2>
-              <p>Vul de nodige gegevens in om een buddy toe te voegen</p>
-            </div>
-            <div class="summary-container">
-            </div>
+          <div class="text">
+            <h2 id="registerTitle">Voeg een buddy toe</h2>
+            <p>Vul de nodige gegevens in om een buddy toe te voegen</p>
+          </div>
+          <div class="summary-container"></div>
+          <div>
+            <label for="voornaam">
+              <span class="field-label">Voornaam</span>
+            </label>
+            <input
+              type="text"
+              name="voornaam"
+              id="voornaam"
+              required
+              autofocus
+              tabindex="0"
+              autocomplete="given-name"
+            />
+          </div>
+          <div>
+            <label for="naam">
+              <span class="field-label">Naam</span>
+            </label>
+            <input
+              type="text"
+              name="naam"
+              id="naam"
+              required
+              autocomplete="family-name"
+            />
+          </div>
+
+          <div class="double-fields">
             <div>
-              <label for="voornaam">
-                <span class="field-label">Voornaam</span>
+              <label for="straat">
+                <span class="field-label">Straat</span>
               </label>
               <input
                 type="text"
-                name="voornaam"
-                id="voornaam"
+                name="straat"
+                id="straat"
                 required
-                autofocus
-                tabindex="0"
-                autocomplete="given-name"
+                autocomplete="street-address"
               />
             </div>
-            <div>
-              <label for="naam">
-                <span class="field-label">Naam</span>
+            <div id="container-housenr">
+              <label for="huisnummer">
+                <span class="field-label">Huisnr</span>
               </label>
-              <input
-                type="text"
-                name="naam"
-                id="naam"
-                required
-                autocomplete="family-name"
-              />
+              <input type="text" name="huisnummer" id="huisnummer" required />
             </div>
-  
-            <div class="double-fields">
-              <div>
-                <label for="straat">
-                  <span class="field-label">Straat</span>
-                </label>
-                <input
-                  type="text"
-                  name="straat"
-                  id="straat"
-                  required
-                  autocomplete="street-address"
-                />
-              </div>
-              <div id="container-housenr">
-                <label for="huisnummer">
-                  <span class="field-label">Huisnr</span>
-                </label>
-                <input type="text" name="huisnummer" id="huisnummer" required />
-              </div>
-            </div>
-  
-            <div class="double-fields">
-              <div>
-                <label for="gemeente">
-                  <span class="field-label">Gemeente</span>
-                </label>
-                <input type="text" name="gemeente" id="gemeente" required />
-              </div>
-              <div>
-                <label for="postcode">
-                  <span class="field-label">Postcode</span>
-                </label>
-                <input type="text" name="postcode" id="postcode" required />
-              </div>
-            </div>
+          </div>
 
+          <div class="double-fields">
             <div>
-              <label for="type">
-                <span class="field-label">Type ondersteuning:</span>
+              <label for="gemeente">
+                <span class="field-label">Gemeente</span>
               </label>
-              <select id="type" name="type">
-                <option value="sociaal contact">Sociaal contact</option>
-                <option value="gezondheid">Gezondheid</option>
-                <option value="beweging">Beweging</option>
-              </select>
+              <input type="text" name="gemeente" id="gemeente" required />
             </div>
+            <div>
+              <label for="postcode">
+                <span class="field-label">Postcode</span>
+              </label>
+              <input type="text" name="postcode" id="postcode" required />
+            </div>
+          </div>
 
-            <div>
-              <label for="beschrijving">
-                <span class="field-label">beschrijving</span>
-              </label>
-              <input
-                type="textarea"
-                rows="4" cols="50"
-                name="beschrijving"
-                id="beschrijving"
-                required
-              />
-            </div>
+          <div>
+            <label for="type">
+              <span class="field-label">Type ondersteuning:</span>
+            </label>
+            <select id="type" name="type">
+              <option value="" selected disabled>Kies een optie</option>
+              <option value="sociaal contact">Sociaal contact</option>
+              <option value="gezondheid">Gezondheid</option>
+              <option value="beweging">Beweging</option>
+            </select>
+          </div>
 
+          <div>
+            <label for="beschrijving">
+              <span class="field-label">Beschrijving (Max 350 char.)</span>
+            </label>
+            <textarea
+              type="textarea"
+              rows="7"
+              cols="50"
+              name="beschrijving"
+              id="beschrijving"
+              required
+            >
+            </textarea>
+          </div>
+
+          <div>
+            <label for="afbeelding">
+              <span class="field-label">Afbeelding</span>
+            </label>
+            <input type="file" name="afbeelding" id="afbeelding" required o/>
+          </div>
+
+          <div class="submit-row">
             <div>
-              <label for="afbeelding">
-                <span class="field-label">afbeelding</span>
-              </label>
-              <input
-                type="file"
-                name="afbeelding"
-                id="afbeelding"
-                required
-              />
+              <button type="submit">Voeg toe</button>
             </div>
-  
-            <div class="submit-row">
-              <div>
-                <button type="submit">Voeg toe</button>
-              </div>
-            </div>
-          </form>
+          </div>
+        </form>
       </main>
-      <footer> <p>&copy; 2024 Remco Minner. All rights reserved.</p></footer>
+      <footer><p>&copy; 2024 Remco Minner. All rights reserved.</p></footer>
     </div>
   </body>
 </html>
