@@ -828,7 +828,16 @@ div.info-img {
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
-  background-image: url(../img/buddy-picture.png);
+}
+
+.buddy-image {
+  figure {
+    visibility: hidden;
+  }
+}
+
+#ondersteuning {
+  text-transform: capitalize;
 }
 
 .details > div > div {

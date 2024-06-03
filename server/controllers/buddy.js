@@ -4,7 +4,7 @@ export const getBuddys = async (req, res) => {
     const { search, filter, sort } = req.query;
     
     // Basis SQL-query om alle buddies op te halen
-    let query = 'SELECT vnaam, naam, beschrijving, leeftijd, straat, huisnummer, gemeente, postcode, type, buddy_sinds, afbeelding FROM buddys';
+    let query = 'SELECT * FROM buddys';
     let values = [];
     let conditions = [];
 
@@ -43,6 +43,38 @@ export const getBuddys = async (req, res) => {
         })
     } catch(error) {
         console.error("Cannot get buddies", error)
+        return res.status(400).json({
+            status: "error",
+            message: "Bad request"
+        })
+    }
+}
+
+export const getBuddy = async (req,res) => {
+    const id = req.params.id;
+    const values = [id]
+
+    const query = 'SELECT * FROM buddys WHERE id = ?'
+
+    try {
+        const [result] = await pool.execute(query,values)
+
+        if (result.length === 0) {
+            return res.status(404).json({
+                status: 'error',
+                message: 'Buddy not found',
+            });
+        }
+
+        const buddy = result[0];
+
+        res.json({
+            status: 'success',
+            data: buddy,
+        });
+
+    } catch(error) {
+        console.error("Cannot get buddys", error)
         return res.status(400).json({
             status: "error",
             message: "Bad request"

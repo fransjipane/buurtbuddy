@@ -7,9 +7,10 @@ import afspraakRouter from "./routes/afspraak.js";
 
 const app = express();
 
-app.use(cors());
 app.use(morgan("combined"));
 app.use(express.json());
+app.use(cors());
+
 
 app.use("/api/v1/buddys", buddyRouter)
 app.use("/api/v1/berichten", berichtRouter)

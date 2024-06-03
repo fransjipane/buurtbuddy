@@ -22,5 +22,3 @@
 
   window.onload = checkScreenWidth;
   window.addEventListener("resize", checkScreenWidth);
-
-
