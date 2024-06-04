@@ -830,11 +830,6 @@ div.info-img {
   background-size: cover;
 }
 
-.buddy-image {
-  figure {
-    visibility: hidden;
-  }
-}
 
 #ondersteuning {
   text-transform: capitalize;

@@ -61,13 +61,13 @@
           </div>
           <div class="summary-container"></div>
           <div>
-            <label for="voornaam">
+            <label for="vnaam">
               <span class="field-label">Voornaam</span>
             </label>
             <input
               type="text"
-              name="voornaam"
-              id="voornaam"
+              name="vnaam"
+              id="vnaam"
               required
               autofocus
               tabindex="0"
@@ -84,6 +84,18 @@
               id="naam"
               required
               autocomplete="family-name"
+            />
+          </div>
+
+          <div>
+            <label for="leeftijd">
+              <span class="field-label">leeftijd</span>
+            </label>
+            <input
+              type="number"
+              name="leeftijd"
+              id="leeftijd"
+              required
             />
           </div>
 
@@ -150,9 +162,9 @@
 
           <div>
             <label for="afbeelding">
-              <span class="field-label">Afbeelding</span>
+              <span class="field-label">Afbeelding URL</span>
             </label>
-            <input type="file" name="afbeelding" id="afbeelding" required/>
+            <input type="text" name="afbeelding" id="afbeelding" required/>
           </div>
 
           <div class="submit-row">

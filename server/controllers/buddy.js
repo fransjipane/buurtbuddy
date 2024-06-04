@@ -82,11 +82,14 @@ export const getBuddy = async (req,res) => {
     }
 }
 
-/* export const addBuddy = async (req, res) => {
-    const { sex, location, age, img_url, name } = req.body;
+export const addBuddy = async (req, res) => {
+    const { vnaam, naam, beschrijving, leeftijd, straat
+        ,huisnummer,gemeente,postcode,type,buddy_sinds,afbeelding}
+         = req.body;
 
-    const query = 'INSERT INTO cats (`sex`, `location`, `age`, `img_url`, `name`) VALUES (?,?,?,?,?)';
-    const values = [sex, location, age, img_url, name];
+    const query = 'INSERT INTO buddys (`vnaam`, `naam`, `beschrijving`, `leeftijd`, `straat`, `huisnummer`, `gemeente`, `postcode`, `type`, `buddy_sinds`, `afbeelding`) VALUES (?,?,?,?,?,?,?,?,?,?,?)';
+    const values = [ vnaam, naam, beschrijving, leeftijd, straat
+        ,huisnummer,gemeente,postcode,type,buddy_sinds,afbeelding]
 
     try {
         const [result] = await pool.execute(query, values);
@@ -95,10 +98,10 @@ export const getBuddy = async (req,res) => {
             data: {id: result.insertId}
         });
     } catch (error) {
-        console.error('Error creating user:', error);
+        console.error('Error creating buddy:', error);
         return res.status(500).json({
             status: 'error',
             message: 'Internal Server Error'
         });
     }
-}; */
+};

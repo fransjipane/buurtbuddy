@@ -21,23 +21,24 @@ export const getBerichten = async (req, res) => {
   }
 };
 
-/* export const addBuddy = async (req, res) => {
-    const { sex, location, age, img_url, name } = req.body;
+export const addBericht = async (req, res) => {
+  const {bericht, datum_gepost, tijd_gepost, gebruikers_id}
+       = req.body;
 
-    const query = 'INSERT INTO cats (`sex`, `location`, `age`, `img_url`, `name`) VALUES (?,?,?,?,?)';
-    const values = [sex, location, age, img_url, name];
+  const query = 'INSERT INTO berichten (`bericht`, `datum_gepost`, `tijd_gepost`, `gebruikers_id`) VALUES (?,?,?,?)';
+  const values = [bericht, datum_gepost, tijd_gepost, gebruikers_id]
 
-    try {
-        const [result] = await pool.execute(query, values);
-        res.status(201).json({
-            status: 'success',
-            data: {id: result.insertId}
-        });
-    } catch (error) {
-        console.error('Error creating user:', error);
-        return res.status(500).json({
-            status: 'error',
-            message: 'Internal Server Error'
-        });
-    }
-}; */
+  try {
+      const [result] = await pool.execute(query, values);
+      res.status(201).json({
+          status: 'success',
+          data: {id: result.insertId}
+      });
+  } catch (error) {
+      console.error('Error creating bericht:', error);
+      return res.status(500).json({
+          status: 'error',
+          message: 'Internal Server Error'
+      });
+  }
+};

@@ -18,9 +18,9 @@ fetch(`http://localhost:3000/api/v1/buddys/${cardId}`)
     buddyContainer.innerHTML = `
     <div class="info-img">
     <div class="buddy-info">
-      <h1>${buddyInfo.vnaam}</h1>
+      <h1>${buddyInfo.vnaam} ${buddyInfo.naam}</h1>
       <h2 class="about-buddy">
-        Over <span id="buddy-name">${buddyInfo.naam}</span>:
+        Over <span id="buddy-name">${buddyInfo.vnaam} ${buddyInfo.naam}</span>:
       </h2>
       <p class="description">
       ${buddyInfo.beschrijving}
@@ -28,7 +28,7 @@ fetch(`http://localhost:3000/api/v1/buddys/${cardId}`)
     </div>
     <div class="buddy-image">
       <figure>
-        <img src="#" alt="Portretfoto van Buuurtbuddy">
+        <img src="${buddyInfo.afbeelding}" alt="Portretfoto van ${buddyInfo.vnaam}">
       </figure>
     </div>
   </div>
@@ -60,8 +60,7 @@ fetch(`http://localhost:3000/api/v1/buddys/${cardId}`)
     `
 
     if (window.innerWidth <= 768) {
-        console.log("klein")
-        document.querySelector('.buddy-image ').style.backgroundImage = `url(https://images.pexels.com/photos/19664944/pexels-photo-19664944/free-photo-of-sneeuw-zwart-en-wit-zwart-wit-mensen.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2)`;
+        document.querySelector('.buddy-image ').style.backgroundImage = `url(https://images.pexels.com/photos/25184945/pexels-photo-25184945/free-photo-of-mode-fashion-liefde-mensen.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2)`;
       }
 
   })

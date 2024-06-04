@@ -25,23 +25,24 @@ export const getAfspraken = async (req, res) => {
   }
 };
 
-/* export const addBuddy = async (req, res) => {
-    const { sex, location, age, img_url, name } = req.body;
+export const addAfspraak = async (req, res) => {
+  const {datum, tijd, gebruikers_id, buddys_id}
+       = req.body;
 
-    const query = 'INSERT INTO cats (`sex`, `location`, `age`, `img_url`, `name`) VALUES (?,?,?,?,?)';
-    const values = [sex, location, age, img_url, name];
+  const query = 'INSERT INTO afspraken (`datum`, `tijd`, `gebruikers_id`, `buddys_id`) VALUES (?,?,?,?)';
+  const values = [datum, tijd, gebruikers_id, buddys_id]
 
-    try {
-        const [result] = await pool.execute(query, values);
-        res.status(201).json({
-            status: 'success',
-            data: {id: result.insertId}
-        });
-    } catch (error) {
-        console.error('Error creating user:', error);
-        return res.status(500).json({
-            status: 'error',
-            message: 'Internal Server Error'
-        });
-    }
-}; */
+  try {
+      const [result] = await pool.execute(query, values);
+      res.status(201).json({
+          status: 'success',
+          data: {id: result.insertId}
+      });
+  } catch (error) {
+      console.error('Error creating afspraak:', error);
+      return res.status(500).json({
+          status: 'error',
+          message: 'Internal Server Error'
+      });
+  }
+};

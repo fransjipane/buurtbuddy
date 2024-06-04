@@ -305,6 +305,12 @@ form .invalid {
   outline: 1.2px solid var(--error);
 }
 
+form em {
+  color: var(--accent);
+  font-weight: 600;
+  font-style: normal;
+}
+
 footer p {
   text-align: center;
   font-size: 0.8rem;

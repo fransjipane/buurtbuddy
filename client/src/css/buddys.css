@@ -32,8 +32,13 @@
     justify-content: space-between;
     width: 100%;
     max-width: 30rem;
+    max-height: fit-content;
     position: relative;
     transition: background-color ease-in-out 0.3s;
+  }
+
+  .adres span:nth-child(2) {
+    min-height: 3.2rem;
   }
   
   ul.buddy-cards li .info .name {
