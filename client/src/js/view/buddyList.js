@@ -1,6 +1,31 @@
+import { deleteBuddy } from "../buddys/buddyService";
+import { getBuddys } from "../buddys/buddyService";
+
 const openDetailPage = function (buddyID) {
   window.location.href = `../buddy/?id=${buddyID}`;
 };
+
+const buddyContainer = document.querySelector(
+  ".buddy-cards:not(.buddy-cards-admin)"
+);
+const buddyContainerAdmin = document.querySelector(".buddy-cards-admin");
+
+export const loadBuddys = async () => {
+  return getBuddys()
+   .then((buddys) => {
+     if (buddyContainer) buddyContainer.innerHTML = ``;
+     if (buddyContainerAdmin) buddyContainerAdmin.innerHTML = ``;
+     buddys.forEach((buddy) => {
+       if (buddyContainer) {
+         addBuddyCardDefault(buddy, buddyContainer);
+       } else {
+         addBuddyCardAdmin(buddy, buddyContainerAdmin);
+       }
+     });
+   })
+   .catch((err) => console.error(err));
+};
+
 
 const createBuddyCardDefault = function (buddy) {
   const li = document.createElement("li");
@@ -81,7 +106,11 @@ const createBuddyCardAdmin = function (buddy) {
 
   const link = li.querySelector("#delete-buddy");
   link.addEventListener("click", () => {
-    // Delete buddy
+    deleteBuddy(buddy.id)
+      .then(() => {
+        return loadBuddys();
+      })
+      .catch((err) => console.error(err));
   });
 
   return li;
@@ -92,3 +121,4 @@ export const addBuddyCardDefault = (buddy, container) =>
 
 export const addBuddyCardAdmin = (buddy, container) =>
   container.appendChild(createBuddyCardAdmin(buddy));
+

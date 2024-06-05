@@ -19,6 +19,7 @@ header {
   flex-direction: column;
 }
 
+
 main {
   flex: 1;
 }
@@ -329,23 +330,44 @@ footer p {
     }
   }
   #buddyForm {
-    max-width: 60%;
+    max-width: 65%;
   }
 
   .menu-open:not(header.menu-open) {
     position: unset;
     height: 100vh;
   }
+
+  .main-content {
+    max-width: 90vw;
+  }
 }
 
 @media (min-width: 65rem) {
   #buddyForm {
-    max-width: 40%;
+    max-width: 50%;
   }
+
+  .main-content {
+    max-width: 80vw;
+  }
+
 }
 
 @media (min-width: 95rem) {
   #buddyForm {
-    max-width: 30%;
+    max-width: 40%;
   }
+
+  .main-content {
+    max-width: 75vw;
+  }
+
+}
+
+@media (min-width: 130rem) {
+  .main-content {
+    max-width: 68vw;
+  }
+
 }

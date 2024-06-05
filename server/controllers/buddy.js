@@ -105,3 +105,24 @@ export const addBuddy = async (req, res) => {
         });
     }
 };
+
+export const deleteBuddy = async (req, res) => {
+    const id = req.params.id
+
+    const query = 'DELETE FROM buddys WHERE id = ?';
+    const values = [id]
+
+    try {
+        const [result] = await pool.execute(query, values);
+        res.status(201).json({
+            status: 'success',
+            message: 'Buddy succesfully deleted',
+        });
+    } catch (error) {
+        console.error('Error deleting buddy:', error);
+        return res.status(500).json({
+            status: 'error',
+            message: 'Internal Server Error'
+        });
+    }
+};

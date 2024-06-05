@@ -9,18 +9,12 @@ fetch(`http://localhost:3000/api/v1/buddys/${cardId}`)
     const buddyInfo = data.data
     console.log(buddyInfo)
 
-    const bufferData = buddyInfo.afbeelding.data; // Stel dat `data.image.data` de buffer bevat
-    const blob = new Blob([new Uint8Array(bufferData)], { type: 'image/png' });
-
-    const imgUrl = URL.createObjectURL(blob);
-
-
     buddyContainer.innerHTML = `
     <div class="info-img">
     <div class="buddy-info">
       <h1>${buddyInfo.vnaam} ${buddyInfo.naam}</h1>
       <h2 class="about-buddy">
-        Over <span id="buddy-name">${buddyInfo.vnaam} ${buddyInfo.naam}</span>:
+        Over <span id="buddy-name">${buddyInfo.vnaam}</span>:
       </h2>
       <p class="description">
       ${buddyInfo.beschrijving}
@@ -60,7 +54,7 @@ fetch(`http://localhost:3000/api/v1/buddys/${cardId}`)
     `
 
     if (window.innerWidth <= 768) {
-        document.querySelector('.buddy-image ').style.backgroundImage = `url(https://images.pexels.com/photos/25184945/pexels-photo-25184945/free-photo-of-mode-fashion-liefde-mensen.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2)`;
+        document.querySelector('.buddy-image ').style.backgroundImage = `url(${buddyInfo.afbeelding})`;
       }
 
   })

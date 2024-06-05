@@ -1,7 +1,6 @@
 import { FormValidator } from "../js/formValidator";
 import { postBuddy } from "../js/buddys/buddyService";
-import addBuddyCard from "../view/buddyList";
-import { getBuddys } from "./buddyService";
+import { getBuddys } from "../js/buddys/buddyService";
 
 const buddyContainer = document.querySelector(".buddy-cards");
 

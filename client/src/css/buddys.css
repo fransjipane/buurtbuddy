@@ -8,6 +8,11 @@
     flex-direction: column;
     align-items: center;
   }
+
+  .buddy-cards li .info .name {
+    padding-top: 0;
+  }
+  
   
   ul.buddy-cards,
   .messages ul {
