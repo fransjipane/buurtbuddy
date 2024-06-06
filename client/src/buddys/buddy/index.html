@@ -22,6 +22,7 @@
     <link rel="icon" href="/img/Logo.png" />
     <script src="/js/hamburger.js" type="module"></script>
     <script src="/js/view/buddyDetail.js" type="module"></script>
+    <script type="module" src="/js/afspraken/afsprakenMain.js"></script>
     <title>Buurtbuddy</title>
   </head>
   <body>
@@ -67,8 +68,87 @@
     <main>
       <div class="container container-buddy">
         <section class="buddy">
-          
+          <div class="info-img">
+            <div class="buddy-info">
+              <h1></h1>
+              <h2 class="about-buddy">
+                Over <span id="buddy-name"></span>:
+              </h2>
+              <p class="description">
+              
+              </p>
+            </div>
+            <div class="buddy-image">
+              <figure>
+                <img src="${buddyInfo.afbeelding}" alt="Portretfoto van ">
+              </figure>
+            </div>
+          </div>
+          <div class="details">
+            <div>
+              <div>
+                <h3>Adres</h3>
+                <p id="adres"></p>
+              </div>
+              <div>
+                <h3>Leeftijd</h3>
+                <p id="leeftijd"></p>
+              </div>
+            </div>
+            <div>
+              <div>
+                <h3>Ondersteunt bij</h3>
+                <p id="ondersteuning"></p>
+              </div>
+              <div>
+                <h3>Buurtbuddy sinds</h3>
+                <p id="startdatum"></p>
+              </div>
+            </div>
+          </div>
+          <div class="button-container">
+            <button class="maak-afspraak" id="modalButton">Maak een afspraak</button>
+          </div>
         </section>
+        <dialog>
+          <div class="modal-header">
+            <button id="closeModal"><span>&times;</span></button>
+            <hgroup>
+              <h2></h2>
+              <h3>Afspraak met</h3>
+            </hgroup>
+            <p>
+              Kies een datum en tijd om een afspraak te maken
+            </p>
+          </div>
+          <form id="appointment" novalidate>
+            <div class="summary-container" role="group" tabindex="1" aria-labelledby="errorSummary-heading"></div>
+            <div>
+              <label for="date">
+                <span class="field-label">Datum</span>
+              </label>
+              <input type="date" name="date" id="date" >
+            </div>
+            <div>
+              <label for="time">
+                <span class="field-label">Tijd</span>
+              </label>
+              <select id="time" name="time">
+              <option value="" selected disabled>Kies een tijdstip</option>
+              <option value="11:00">11:00</option>
+              <option value="13:30">13:30</option>
+              <option value="15:00">15:00</option>
+              <option value="17:00">17:00</option>
+              <option value="18:00">18:00</option>
+            </select>
+            </div>
+            <div class="submit-row">
+              <div>
+                <button type="submit">Verzend</button>
+              </div>
+            </div>
+          </form>
+        </dialog>
       </div>
     </main>
     <footer></footer>

@@ -1,4 +1,4 @@
-import Formvalidator, { FormValidator } from "../formValidator.js";
+import { FormValidator } from "../formValidator.js";
 
 const form = document.querySelector("#message");
 const modal = document.querySelector("dialog");

@@ -312,13 +312,14 @@ label {
   font-size: 0.7rem;
 }
 
-input:not(button, input[type="checkbox"]) {
+input:not(button, input[type="checkbox"]), select {
   font-size: 1rem;
   height: 2rem;
   border-radius: 1.25rem;
   border: 1px solid var(--input-border);
   margin-top: 0.2rem;
   padding-left: 0.5rem;
+  background-color: transparent;
 }
 
 textarea {
@@ -979,6 +980,8 @@ dialog {
 dialog::backdrop {
   background-color: rgba(0, 0, 0, 0.4);
 }
+
+
 
 @keyframes fadeIn {
   from {
