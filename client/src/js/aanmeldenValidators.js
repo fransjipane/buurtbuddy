@@ -1,3 +1,5 @@
+import FormValidator from "./formValidator.js"
+
 const form = document.querySelector("#aanmeldenForm");
 
 const formValidator = new FormValidator(form);

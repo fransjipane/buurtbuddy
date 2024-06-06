@@ -1,6 +1,6 @@
 // Fetch functie om buddy gegevens op te halen
 export const getBuddys = async () => {
-  return await fetch(`http://localhost:3000/api/v1/buddys`)
+  return await fetch(`${import.meta.env.VITE_API_URL}/buddys`)
     .then((response) => {
       if (response.ok) {
         return response.json();

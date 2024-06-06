@@ -19,9 +19,9 @@
       href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
     />
     <link rel="icon" href="/img/Logo.png" />
-    <script src="/js/main.js" type="module"></script>
     <script src="/js/hamburger.js" type="module"></script>
     <script type="module" src="/js/searchbar.js"></script>
+    <script type="module" src="/js/berichten/berichtenMain.js"></script>
     <title>Buurtbuddy</title>
   </head>
   <body>
@@ -39,7 +39,9 @@
                 id="zoeken"
               />
               <button type="submit">
-                <span class="material-symbols-outlined" id="search-icon"> search </span>
+                <span class="material-symbols-outlined" id="search-icon">
+                  search
+                </span>
               </button>
             </form>
           </div>
@@ -53,11 +55,13 @@
         <nav>
           <ul>
             <li><a class="nav-link" href="/babbelmuur/">Babbelmuur</a></li>
-            <li><a class="nav-link" href="/buddys/lijstweergave/">Zoek een Buurtbuddy</a></li>
             <li>
-              <a class="nav-link" href="/mijn-afspraken/"
-                >Mijn afspraken</a
+              <a class="nav-link" href="/buddys/lijstweergave/"
+                >Zoek een Buurtbuddy</a
               >
+            </li>
+            <li>
+              <a class="nav-link" href="/mijn-afspraken/">Mijn afspraken</a>
             </li>
             <li><a class="nav-link" href="/">Uitloggen</a></li>
           </ul>
@@ -67,74 +71,104 @@
     <main>
       <div class="container">
         <section class="messages">
-            <div class="title-newMessage">
-              <h1>Babbelmuur</h1>
-              <button class="newMessage">Nieuw bericht</button>
-            </div>
-            <ul>
-                <li>
-                    <h2>Freddie Bernier</h2>
-                    <p class="message" id="message">
-                      Vandaag een lekkere ochtendwandeling gedaan. Heerlijk wakker worden zo!
-                    </p>
-                    <p class="time"><span class="date" id="date">27/04/2024</span><span class="devider">-</span><span class="time" id="time">17:30</span></p>
-                </li>
-                <li>
-                  <h2>Freddie Bernier</h2>
-                  <p class="message" id="message">
-                    Vandaag een lekkere ochtendwandeling gedaan. Heerlijk wakker worden zo!
-                  </p>
-                  <p class="time"><span class="date" id="date">27/04/2024</span><span class="devider">-</span><span class="time" id="time">17:30</span></p>
-              </li>
-              <li>
-                <h2>Freddie Bernier</h2>
-                <p class="message" id="message">
-                  Vandaag een lekkere ochtendwandeling gedaan. Heerlijk wakker worden zo!
-                </p>
-                <p class="time"><span class="date" id="date">27/04/2024</span><span class="devider">-</span><span class="time" id="time">17:30</span></p>
+          <div class="title-newMessage">
+            <h1>Babbelmuur</h1>
+            <button class="newMessage" id="modalButton">Nieuw bericht</button>
+          </div>
+          <ul>
+            <li>
+              <h2>Freddie Bernier</h2>
+              <p class="message">
+                Vandaag een lekkere ochtendwandeling gedaan. Heerlijk wakker
+                worden zo!
+              </p>
+              <p class="time">
+                <span class="date" id="date">27/04/2024</span
+                ><span class="devider">-</span
+                ><span class="time" id="time">17:30</span>
+              </p>
             </li>
             <li>
               <h2>Freddie Bernier</h2>
-              <p class="message" id="message">
-                Vandaag een lekkere ochtendwandeling gedaan. Heerlijk wakker worden zo!
+              <p class="message">
+                Vandaag een lekkere ochtendwandeling gedaan. Heerlijk wakker
+                worden zo!
               </p>
-              <p class="time"><span class="date" id="date">27/04/2024</span><span class="devider">-</span><span class="time" id="time">17:30</span></p>
-          </li>
-          <li>
-            <h2>Freddie Bernier</h2>
-            <p class="message" id="message">
-              Vandaag een lekkere ochtendwandeling gedaan. Heerlijk wakker worden zo!
-            </p>
-            <p class="time"><span class="date" id="date">27/04/2024</span><span class="devider">-</span><span class="time" id="time">17:30</span></p>
-        </li>
-        <li>
-          <h2>Freddie Bernier</h2>
-          <p class="message" id="message">
-            Vandaag een lekkere ochtendwandeling gedaan. Heerlijk wakker worden zo!
-          </p>
-          <p class="time"><span class="date" id="date">27/04/2024</span><span class="devider">-</span><span class="time" id="time">17:30</span></p>
-      </li>
-      <li>
-        <h2>Freddie Bernier</h2>
-        <p class="message" id="message">
-          Vandaag een lekkere ochtendwandeling gedaan. Heerlijk wakker worden zo!
-          Vandaag een lekkere ochtendwandeling gedaan. Heerlijk wakker worden zo!
-        </p>
-        <p class="time"><span class="date" id="date">27/04/2024</span><span class="devider">-</span><span class="time" id="time">17:30</span></p>
-    </li>
-    <li>
-      <h2>Freddie Bernier</h2>
-      <p class="message" id="message">
-        Vandaag een lekkere ochtendwandeling gedaan. Heerlijk wakker worden zo!
-      </p>
-      <p class="time"><span class="date" id="date">27/04/2024</span><span class="devider">-</span><span class="time" id="time">17:30</span></p>
-  </li>
-            </ul>
+              <p class="time">
+                <span class="date" id="date">27/04/2024</span
+                ><span class="devider">-</span
+                ><span class="time" id="time">17:30</span>
+              </p>
+            </li>
+            <li>
+              <h2>Freddie Bernier</h2>
+              <p class="message">
+                Vandaag een lekkere ochtendwandeling gedaan. Heerlijk wakker
+                worden zo!
+              </p>
+              <p class="time">
+                <span class="date" id="date">27/04/2024</span
+                ><span class="devider">-</span
+                ><span class="time" id="time">17:30</span>
+              </p>
+            </li>
+          </ul>
         </section>
+        <dialog>
+          <div class="modal-header">
+            <button id="closeModal"><span>&times;</span></button>
+            <hgroup>
+              <h2>Babbelmuur</h2>
+              <h3>Nieuw bericht op de</h3>
+            </hgroup>
+            <p>
+              Plaats een bericht op de babbelmuur voor de mensen in jouw buurt.
+            </p>
+          </div>
+          <form id="message" novalidate>
+            <div class="summary-container" role="group" tabindex="1" aria-labelledby="errorSummary-heading"></div>
+            <div>
+              <label for="vnaam">
+                <span class="field-label">Voornaam</span>
+              </label>
+              <input
+                type="text"
+                name="vnaam"
+                id="vnaam"
+                required
+                autofocus
+                tabindex="0"
+                autocomplete="given-name"
+              />
+            </div>
+            <div>
+              <label for="naam">
+                <span class="field-label">Naam</span>
+              </label>
+              <input
+                type="text"
+                name="naam"
+                id="naam"
+                required
+                autocomplete="family-name"
+              />
+            </div>
+            <div>
+              <label for="message">
+                <span class="field-label">Bericht (max 300 characters)</span>
+              </label>
+              <textarea rows="7" cols="50" name="message" id="message" required>
+              </textarea>
+            </div>
+            <div class="submit-row">
+              <div>
+                <button type="submit">Verzend</button>
+              </div>
+            </div>
+          </form>
+        </dialog>
       </div>
     </main>
-    <footer>
-
-    </footer>
+    <footer></footer>
   </body>
 </html>

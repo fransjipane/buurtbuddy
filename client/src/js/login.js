@@ -1,7 +1,7 @@
 document.querySelector('#loginForm').addEventListener('submit', function(event) {
     event.preventDefault();
 
-    // Logische plaats voor authenticatiecontrole
+    //eventueel nog authenticatie
 
     window.location.href = '../buddys/lijstweergave/'; 
 });

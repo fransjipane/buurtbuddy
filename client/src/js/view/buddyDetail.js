@@ -3,7 +3,7 @@ const cardId = urlParams.get('id');
 
 const buddyContainer = document.querySelector("section.buddy")
 
-fetch(`http://localhost:3000/api/v1/buddys/${cardId}`)
+fetch(`${import.meta.env.VITE_API_URL}/buddys/${cardId}`)
   .then(response => response.json())
   .then(data => {
     const buddyInfo = data.data

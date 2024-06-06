@@ -301,11 +301,11 @@ h2 {
 
 label:not(.submit-row label) {
   font-weight: 500;
-  margin-bottom: 0.5rem;
 }
 
 label {
   position: relative;
+  width: fit-content;
 }
 
 .submit-row label {
@@ -315,6 +315,14 @@ label {
 input:not(button, input[type="checkbox"]) {
   font-size: 1rem;
   height: 2rem;
+  border-radius: 1.25rem;
+  border: 1px solid var(--input-border);
+  margin-top: 0.2rem;
+  padding-left: 0.5rem;
+}
+
+textarea {
+  font-size: 1rem;
   border-radius: 1.25rem;
   border: 1px solid var(--input-border);
   margin-top: 0.2rem;
@@ -385,12 +393,18 @@ form .redirect:hover {
 .summary-container {
   background-color: var(--error-bg);
   padding: 0 1.3rem;
+  margin-bottom: 1rem;
 }
 
 .summary-container h2 {
   font-size: 1.3rem;
-  margin: 1rem 0;
+  padding: .5rem 0;
+  margin: 0;
   text-align: left;
+}
+
+.summary-container li {
+  padding: .7rem 0;
 }
 
 .field-error {
@@ -405,17 +419,23 @@ form .redirect:hover {
   list-style: none;
 }
 
-.errorSummary p {
-  margin: 1rem 0;
+.errorSummary li p {
   font-size: 0.9rem;
+  margin: 0;
   text-decoration: underline;
   font-weight: 600;
   color: var(--error-text);
 }
 
-form input.invalid {
+form .invalid {
   outline: 1px solid var(--error);
   border-color: var(--error);
+}
+
+form div {
+  display: flex;
+  flex-direction: column;
+  margin-top: .2rem;
 }
 
 header .hamburger-container {
@@ -889,6 +909,86 @@ div.info-img {
   justify-content: center;
 }
 
+/* modal styling */
+
+dialog {
+  border: none;
+  padding: 1.2rem 1.5rem;
+  animation: fadeIn .6s;
+
+  .modal-header {
+
+    position: relative;
+
+    p {
+      margin: .3rem 0;
+    }
+    
+
+    hgroup {
+      display: flex;
+      flex-direction: column-reverse;
+      height: fit-content;
+
+      h2 {
+        color: var(--accent);
+        width: fit-content;
+        margin: 0;
+        font-size: 1.7rem;
+      }
+
+      h3 {
+        margin: 0 0 .3rem 0;
+      }
+    }
+
+
+    #closeModal {
+      background: none;
+      border: none;
+      font-size: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      width: 2.5rem;
+      height: 2.5rem;
+      position: absolute;
+      top: 0;
+      right: 0;
+      transform: translateY(-.4rem);
+      transition: all ease-in-out .3s;
+
+      span {
+        margin-bottom: .3rem;
+      }
+    }
+    #closeModal:hover {
+      background-color: var(--gray-accent);
+      cursor: pointer;
+    }
+  }
+
+  .submit-row {
+    display: flex;
+    justify-content:  center;
+    margin-top: 1rem;
+  }
+}
+
+dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 @media (min-width: 48em) {
   /* tablet */
   .intro .container {
@@ -977,6 +1077,7 @@ div.info-img {
     justify-content: space-between;
     max-height: 40%;
     margin-bottom: 2rem;
+    width: 100%;
   }
   
   .buddy .buddy-info {
