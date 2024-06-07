@@ -684,8 +684,7 @@ h1 {
 
 /* Appointments */
 
-.appointments,
-.messages {
+.appointments {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1008,6 +1007,14 @@ dialog::backdrop {
   }
   to {
     opacity: 1;
+  }
+}
+
+@media (min-width: 35em) {
+  .messages ul {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    align-items: unset;
   }
 }
 

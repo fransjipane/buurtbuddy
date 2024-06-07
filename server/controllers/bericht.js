@@ -2,8 +2,8 @@ import { pool } from "../db.js";
 
 export const getBerichten = async (req, res) => {
   const query =
-    "SELECT bericht, datum_gepost, tijd_gepost, vnaam,naam FROM berichten INNER JOIN gebruikers ON gebruikers_id = gebruikers.id";
-  const values = ["bericht", "datum_gepost", "tijd_gepost", "vnaam", "naam"];
+    "SELECT * FROM berichten";
+  const values = [];
   try {
     const [result] = await pool.execute(query, values);
     res.status(200).json({
@@ -22,11 +22,11 @@ export const getBerichten = async (req, res) => {
 };
 
 export const addBericht = async (req, res) => {
-  const {bericht, datum_gepost, tijd_gepost, gebruikers_id}
+  const {bericht, datum_gepost, tijd_gepost, vnaam,naam}
        = req.body;
 
-  const query = 'INSERT INTO berichten (`bericht`, `datum_gepost`, `tijd_gepost`, `gebruikers_id`) VALUES (?,?,?,?)';
-  const values = [bericht, datum_gepost, tijd_gepost, gebruikers_id]
+  const query = 'INSERT INTO berichten (`bericht`, `datum_gepost`, `tijd_gepost`, `vnaam`, `naam`) VALUES (?,?,?,?,?)';
+  const values = [bericht, datum_gepost, tijd_gepost, vnaam,naam]
 
   try {
       const [result] = await pool.execute(query, values);

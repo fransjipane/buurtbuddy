@@ -28,10 +28,11 @@ export const postBuddy = async (payload) => {
       console.log(data);
       if (data.status === "error") {
         const summaryContainer = document.querySelector(".summary-container");
-        const p = document.createElement("p");
-        p.classList.add("field-error");
-        summaryContainer.appendChild(p);
-        p.textContent = data.message;
+        summaryContainer.innerHTML = "<h2>Er is een probleem</h2><ul class='errorSummary'></ul>"
+        const summaryList = document.querySelector(".errorSummary")
+        const li = document.createElement("li")
+        li.innerHTML = `<p>${data.message}</p>`
+        summaryList.appendChild(li)
       }
 
       if (data.status === "success") {

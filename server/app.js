@@ -7,8 +7,8 @@ import afspraakRouter from "./routes/afspraak.js";
 
 const app = express();
 
-app.use(morgan("combined"));
 app.use(express.json());
+app.use(morgan("combined"));
 app.use(cors());
 
 

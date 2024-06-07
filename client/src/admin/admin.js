@@ -86,5 +86,6 @@ form.addEventListener("submit", async function (event) {
 
   postBuddy(data).then(() => {
     form.reset();
-  });
+  })
+  .catch(err => console.error(err)) 
 });
