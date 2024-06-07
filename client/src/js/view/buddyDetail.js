@@ -18,6 +18,10 @@ fetch(`${import.meta.env.VITE_API_URL}/buddys/${cardId}`)
     const buddyInfo = data.data
     console.log(buddyInfo)
 
+    if(data.status === "error") {
+      buddyContainer.innerHTML = `<p>${data.message}</p>`
+    }
+
     h1.textContent = buddyInfo.vnaam + " " + buddyInfo.naam
     h2.textContent = buddyInfo.vnaam + " " + buddyInfo.naam
     span.textContent = buddyInfo.vnaam
@@ -36,3 +40,22 @@ fetch(`${import.meta.env.VITE_API_URL}/buddys/${cardId}`)
 
   })
   .catch(error => console.error('Error:', error));
+
+const modal = document.querySelector("dialog");
+const openButton = document.querySelector("#modalButton");
+const closeButton = document.querySelector("#closeModal");
+
+  openButton.addEventListener("click", () => {
+    modal.showModal();
+  });
+  
+  // "Close" button closes the dialog
+  closeButton.addEventListener("click", () => {
+    modal.close();
+  });
+  
+  window.addEventListener("click", (e) => {
+    if (e.target === modal) {
+      modal.close();
+    }
+  });

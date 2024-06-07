@@ -2,7 +2,7 @@ import { pool } from "../db.js";
 
 export const getAfspraken = async (req, res) => {
   const query = `
-  SELECT datum, tijd, buddys.type, buddys.vnaam, buddys.naam FROM afspraken
+  SELECT datum, tijd, buddys.type, buddys.vnaam, buddys.naam, buddys_id FROM afspraken
   INNER JOIN buddys ON buddys.id = buddys_id
   INNER JOIN gebruikers ON gebruikers.id = gebruikers_id;
   `;
@@ -17,7 +17,7 @@ export const getAfspraken = async (req, res) => {
       },
     });
   } catch (error) {
-    console.error("Cannot get berichten", error);
+    console.error("Cannot get afspraken", error);
     return res.status(400).json({
       status: "error",
       message: "Bad request",

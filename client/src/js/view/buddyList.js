@@ -1,10 +1,6 @@
 import { deleteBuddy } from "../buddys/buddyService";
 import { getBuddys } from "../buddys/buddyService";
 
-const openDetailPage = function (buddyID) {
-  window.location.href = `../buddy/?id=${buddyID}`;
-};
-
 const buddyContainer = document.querySelector(
   ".buddy-cards:not(.buddy-cards-admin)"
 );
@@ -54,19 +50,10 @@ const createBuddyCardDefault = function (buddy) {
           <figure>
             <img src="${buddy.afbeelding}" alt="Portretfoto van ${buddy.vnaam}">
           </figure>
-          <a href="/buddys/buddy/" class="read-more">Lees meer</a>
-          <a href="/buddys/buddy/" class="overlay-link">Lees meer</a>
+          <a href="/buddys/buddy/?id=${buddy.id}" class="read-more">Lees meer</a>
+          <a href="/buddys/buddy/?id=${buddy.id}" class="overlay-link">Lees meer</a>
         </div>
       `;
-
-  // Voeg event listeners toe aan de links binnen de buddy card
-  const links = li.querySelectorAll("a");
-  links.forEach((link) => {
-    link.addEventListener("click", (event) => {
-      event.preventDefault();
-      openDetailPage(buddy.id); // Gebruik de daadwerkelijke buddy ID
-    });
-  });
 
   return li;
 };

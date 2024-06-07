@@ -711,13 +711,12 @@ h1 {
   display: flex;
   padding: 0 1.7rem;
   width: 100%;
-  max-width: 25rem;
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
   border-radius: 1rem;
   box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.3);
-  font-size: 1.2rem;
+  font-size: 1.1rem;
 }
 
 .appointments ul li h2,
@@ -747,15 +746,22 @@ h1 {
   color: var(--accent-hover);
 }
 
+.appointments .type {
+  text-transform: capitalize;
+}
+
 .appointments ul li h2,
 .messages ul li h2 {
-  font-size: 1.2rem;
+  font-size: 1.1rem;
 }
 
 /* Babbelmuur */
 
 .messages ul {
-  max-width: fit-content;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .messages ul li {
@@ -852,6 +858,15 @@ div.info-img {
   background-size: cover;
 }
 
+.buddy .details div:not(.buddy .details div > div) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.buddy .details div > div {
+  width: 100%;
+}
 
 #ondersteuning {
   text-transform: capitalize;
@@ -908,6 +923,10 @@ div.info-img {
 .container-buddy {
   display: flex;
   justify-content: center;
+}
+
+.maak-afspraak {
+  margin-top: 1.5rem;
 }
 
 /* modal styling */

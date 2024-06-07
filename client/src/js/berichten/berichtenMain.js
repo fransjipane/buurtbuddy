@@ -1,4 +1,5 @@
 import { FormValidator } from "../formValidator.js";
+import { loadBerichten } from "../view/berichtenView.js";
 
 const form = document.querySelector("#message");
 const modal = document.querySelector("dialog");
@@ -8,6 +9,8 @@ const closeButton = document.querySelector("#closeModal");
 const formValidator = new FormValidator(form);
 
 console.log(form);
+
+loadBerichten();
 
 formValidator.addValidator({
   name: "vnaam",
