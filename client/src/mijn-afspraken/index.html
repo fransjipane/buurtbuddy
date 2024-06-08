@@ -20,6 +20,7 @@
     />
     <link rel="icon" href="../img/Logo.png" />
     <script src="/js/hamburger.js" type="module"></script>
+    <script type="module" src="/js/search.js"></script>
     <script src="/js/afspraken/afsprakenLoader.js" type="module"></script>
     <title>Buurtbuddy</title>
   </head>
@@ -30,12 +31,13 @@
           <img src="/img/logoBuurtbuddy.svg" alt="Hugging characters icon" />
           <div class="search-bar">
             <form action="#">
-              <label class="sr-only" for="zoeken">Zoeken</label>
+              <label class="sr-only" for="search">Zoeken</label>
               <input
                 class="search-input"
                 type="search"
-                name="zoeken"
-                id="zoeken"
+                name="search"
+                id="search"
+                placeholder="Zoek een Buurtbuddy"
               />
               <button type="submit">
                 <span class="material-symbols-outlined" id="search-icon"> search </span>

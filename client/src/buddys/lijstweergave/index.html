@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="format-detection" content="telephone=no">
+    <meta name="format-detection" content="telephone=no" />
     <link
       href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.css"
       rel="stylesheet"
@@ -21,6 +21,7 @@
     />
     <link rel="icon" href="/img/Logo.png" />
     <script src="/js/hamburger.js" type="module"></script>
+    <script type="module" src="/js/search.js"></script>
     <script type="module" src="/js/buddys/buddyMain.js"></script>
     <title>Buurtbuddy</title>
   </head>
@@ -31,15 +32,18 @@
           <img src="/img/logoBuurtbuddy.svg" alt="Hugging characters icon" />
           <div class="search-bar">
             <form action="#">
-              <label class="sr-only" for="zoeken">Zoeken</label>
+              <label class="sr-only" for="search">Zoeken</label>
               <input
                 class="search-input"
                 type="search"
-                name="zoeken"
-                id="zoeken"
+                name="search"
+                id="search"
+                placeholder="Zoek een Buurtbuddy"
               />
               <button type="submit">
-                <span class="material-symbols-outlined" id="search-icon"> search </span>
+                <span class="material-symbols-outlined" id="search-icon">
+                  search
+                </span>
               </button>
             </form>
           </div>
@@ -55,9 +59,7 @@
             <li><a class="nav-link" href="/babbelmuur/">Babbelmuur</a></li>
             <li><a class="nav-link" href="./">Zoek een Buurtbuddy</a></li>
             <li>
-              <a class="nav-link" href="/mijn-afspraken/"
-                >Mijn afspraken</a
-              >
+              <a class="nav-link" href="/mijn-afspraken/">Mijn afspraken</a>
             </li>
             <li><a class="nav-link" href="/">Uitloggen</a></li>
           </ul>
@@ -68,23 +70,68 @@
       <div class="container">
         <section class="buddys">
           <div class="title-filter-sort">
-            <h1>
-              Zoek een Buddy
-            </h1>
-            <a href="/buddys/kaartweergave/" class="view-switch">Bekijk in kaartweergave</a>
+            <h1>Zoek een Buddy</h1>
+            <a href="/buddys/kaartweergave/" class="view-switch"
+              >Bekijk in kaartweergave</a
+            >
             <div class="filter-sort">
-              <span>filter</span>
-              <span>sorteer</span>
-            </div> 
+              <button id="filterSort"  aria-expanded="false"><span class="sr-only">Filter en sorteer</span></button>
+              <div class="filter-sort-modal" >
+              <form id="filterForm">
+                <div>
+                  <h3>Filteren</h3>
+                  <h4 class="filter-sort-label">Filter op ondersteuning</h4>
+                  <div>
+                    <input
+                      type="checkbox"
+                      name="beweging"
+                      id="beweging"
+                      value="beweging"
+                    />
+                    <label for="beweging">Beweging</label>
+                  </div>
+                  <div>
+                    <input
+                      type="checkbox"
+                      name="sociaalContact"
+                      id="sociaalContact"
+                      value="sociaal_contact"
+                    />
+                    <label for="sociaalContact">Sociaal contact</label>
+                  </div>
+                  <div>
+                    <input
+                      type="checkbox"
+                      name="gezondheid"
+                      id="gezondheid"
+                      value="gezondheid"
+                    />
+                    <label for="gezondheid">Gezondheid</label>
+                  </div>
+                </div>
+                <div>
+                  <h3>Sorteren</h3>
+                  <label for="sortName" class="filter-sort-label"
+                    >Sorteer op naam</label
+                  >
+                  <select name="sortName" id="sortName">
+                    <option value="" disabled>Kies een sorteeroptie</option>
+                    <option value="+naam">Naam oplopend</option>
+                    <option value="-naam">Naam aflopend</option>
+                  </select>
+                </div>
+                <div class="submit-row">
+                  <button type="submit">Toepassen</button>
+                  <button id="clearForm" type="button">Wis filters</button>
+                </div>
+              </form>
+            </div>
+            </div>
           </div>
-          <ul class="buddy-cards">
-           
-          </ul>
+          <ul class="buddy-cards"></ul>
         </section>
       </div>
     </main>
-    <footer>
-
-    </footer>
+    <footer></footer>
   </body>
 </html>

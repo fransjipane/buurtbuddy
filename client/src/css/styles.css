@@ -999,7 +999,107 @@ dialog::backdrop {
   background-color: rgba(0, 0, 0, 0.4);
 }
 
+.filter-sort {
+  width: fit-content;
+  position: relative;
+}
 
+#filterSort {
+  border: unset;
+  background-color: var(--accent);
+  border-radius: 8px;
+}
+
+#filterSort::after {
+  content: url(../img/filter-sort-icon.svg);
+}
+
+#filterSort:hover {
+  background-color: var(--accent-hover);
+  cursor: pointer;
+}
+
+.filter-sort-modal {
+  position: absolute;
+  padding: 0;
+  transform: translateX(-180px);
+  background-color: var(--bg-light);
+  z-index: 20;
+  display: none;
+  box-shadow: 0 0 5px 0 rgba(0, 0, 0, 0.3);
+}
+
+.expanded {
+  display: block;
+}
+
+#filterForm {
+  width: fit-content;
+  border: 2px solid var(--text-color);
+  padding: 1rem;
+}
+
+#filterForm h3 {
+  margin: 0 0 1rem 0;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+#filterForm div:nth-child(2) h3 {
+  margin: 1rem 0
+}
+
+#filterForm div > div {
+  display: flex;
+  flex-direction: row;
+}
+
+#filterForm div:first-child {
+  border-bottom: 1px solid var(--input-border);
+  padding-bottom: 1rem;
+}
+
+
+#filterForm div:nth-child(6) {
+  flex-direction: column;
+}
+
+#filterForm input[type="checkbox"] {
+  width: fit-content;
+}
+
+#filterForm input, #filterForm button, #filterForm select {
+  border-radius: unset;
+}
+
+#filterForm .filter-sort-label {
+  font-weight: 700;
+  font-size: 1rem;
+  margin: 0;
+}
+
+#filterForm .submit-row  {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+#filterForm button {
+  border: 2px solid var(--accent);
+}
+
+#filterForm #clearForm {
+  background-color: var(--bg-light);
+  color: var(--accent);
+}
+#filterForm #clearForm:hover {
+  background-color: var(--accent);
+  color: var(--bg-light);
+}
+
+#filterForm input[type="checkbox"] {
+  margin-right: .2rem;
+}
 
 @keyframes fadeIn {
   from {
@@ -1015,6 +1115,26 @@ dialog::backdrop {
     display: grid;
     grid-template-columns: repeat(2,1fr);
     align-items: unset;
+  }
+
+  #filterSort {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0 1rem;
+  }
+
+  #filterSort span {
+    clip-path: unset;
+    position:unset;
+    width: fit-content;
+    height: fit-content;
+    color: var(--bg-light);
+    font-weight: 500;
+  }
+
+  .filter-sort-modal {
+    transform: translateX(-22px);
   }
 }
 

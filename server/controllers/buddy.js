@@ -10,8 +10,12 @@ export const getBuddys = async (req, res) => {
 
     // Zoekparameter
     if (search) {
-        conditions.push('(vnaam LIKE ? OR naam LIKE ?)');
-        values.push(`%${search}%`, `%${search}%`);
+        const searchVnaam = search.split("+")[0];
+        const searchNaam = search.split("+")[1];
+        const searchVnaamReverse = search.split("+")[0]
+        const searchNaamReverse = search.split("+")[0]
+        conditions.push('(vnaam LIKE ? OR naam LIKE ? OR type LIKE ? OR naam LIKE ? OR vnaam LIKE ?)');
+        values.push(`%${searchVnaam}%`, `%${searchNaam}%`,`%${search}`, `%${searchNaamReverse}%`, `%${searchVnaamReverse}%`);
     }
 
     // Type filter
@@ -28,9 +32,9 @@ export const getBuddys = async (req, res) => {
     }
 
     // Sorteeroptie
-    if (sort === 'name_asc') {
+    if (sort === '+naam') {
         query += ' ORDER BY vnaam ASC, naam ASC';
-    } else if (sort === 'name_desc') {
+    } else if (sort === '-naam') {
         query += ' ORDER BY vnaam DESC, naam DESC';
     }
     try {

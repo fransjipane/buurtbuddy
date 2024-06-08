@@ -5,11 +5,18 @@ const buddyContainer = document.querySelector(
   ".buddy-cards:not(.buddy-cards-admin)"
 );
 const buddyContainerAdmin = document.querySelector(".buddy-cards-admin");
+const buddyListHeader = document.querySelector(".buddys h1")
 
-export const loadBuddys = async () => {
-  return getBuddys()
+export const loadBuddys = async (searchQuery = "", filterQuery = "", sortQuery = "") => {
+  return getBuddys(searchQuery, filterQuery, sortQuery)
    .then((buddys) => {
      if (buddyContainer) buddyContainer.innerHTML = ``;
+     if (buddyContainer && buddys.length === 0) {
+      buddyContainer.innerHTML = `<p>Er zijn geen zoekresultaten gevonden voor "${decodeURIComponent(searchQuery).replace(/\+/g, " ")}"</p>`
+    }
+    if(searchQuery.length > 0) {
+      buddyListHeader.textContent = `Zoekresultaten: ${buddys.length}`
+    }
      if (buddyContainerAdmin) buddyContainerAdmin.innerHTML = ``;
      buddys.forEach((buddy) => {
        if (buddyContainer) {
@@ -43,7 +50,7 @@ const createBuddyCardDefault = function (buddy) {
           </div>
           <div class="type">
             <span class="label">Ondersteunt bij:</span>
-            <span>${buddy.type.toLowerCase()}</span>
+            <span>${buddy.type.toLowerCase().replace("_"," ")}</span>
           </div>
         </div>
         <div class="photo-link">
@@ -87,7 +94,7 @@ const createBuddyCardAdmin = function (buddy) {
     buddy.vnaam
   }">
             </figure>
-            <button class="read-more" id="delete-buddy">Verwijder buddy</button>
+            <button class="read-more" id="delete-buddy"><span class="sr-only">Verwijder buddy</span></button>
           </div>
         `;
 
