@@ -1079,6 +1079,12 @@ dialog::backdrop {
   margin-right: 0.2rem;
 }
 
+.modal-header .confirmMessage {
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin: 1rem 0;
+}
+
 footer {
   padding: 2rem 0;
   background-color: var(--accent);

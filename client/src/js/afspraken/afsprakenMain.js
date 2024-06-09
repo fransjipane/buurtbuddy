@@ -4,6 +4,7 @@ import { showValidationErrors } from "../formValidator.js";
 
 const form = document.querySelector("#appointment");
 const modal = document.querySelector("dialog");
+const modalHeader = document.querySelector(".modal-header")
 const openButton = document.querySelector("#modalButton");
 const closeButton = document.querySelector("#closeModal");
 
@@ -64,11 +65,17 @@ form.addEventListener("submit", async function (event) {
     console.log(data)
     if (data.status === "success") {
       form.reset();
-      const originalHTML = form.innerHTML;
-      form.innerHTML = `<p><em>Bedankt voor je afspraak!</em></p>`;
+      if(!document.querySelector(".confirmMessage")) {
+        const confirmMessage = document.createElement("p")
+        confirmMessage.innerHTML = `<em>Bedankt voor je afspraak!</p>`;
+        confirmMessage.classList.add("confirmMessage")
+        modalHeader.appendChild(confirmMessage)  
+      }
+      form.style.display = "none"
       setTimeout(() => {
+        document.querySelector(".confirmMessage").remove()
+        form.style.display = "block"
         modal.close();
-        form.innerHTML = originalHTML;
       }, 3000);
     } else {
       showValidationErrors(data.message);

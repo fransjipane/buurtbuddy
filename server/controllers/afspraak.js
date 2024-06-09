@@ -3,7 +3,8 @@ import { pool } from "../db.js";
 export const getAfspraken = async (req, res) => {
   const query = `
   SELECT datum, tijd, buddys.type, buddys.vnaam, buddys.naam, buddys_id FROM afspraken
-  INNER JOIN buddys ON buddys.id = buddys_id;
+  INNER JOIN buddys ON buddys.id = buddys_id
+  ORDER BY datum ASC, tijd ASC;
   `;
 
   const values = ["datum", "tijd", "type", "vnaam", "naam"];
