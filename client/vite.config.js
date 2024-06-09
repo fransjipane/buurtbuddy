@@ -24,8 +24,8 @@ export default defineConfig({
         // om goed te kunnen werken heb ik alle content in de 'src' folder gestopt
         // dat is netter
         main: resolve(__dirname, 'src/index.html'),
-        aanmelden: resolve(__dirname, 'src/account/aanmelden.html'),
-        login: resolve(__dirname, 'src/account/login.html'),
+        aanmelden: resolve(__dirname, 'src/account/aanmelden/index.html'),
+        login: resolve(__dirname, 'src/account/login/index.html'),
         babbelmuur: resolve(__dirname, 'src/babbelmuur/index.html'),
         mijn_afspraken: resolve(__dirname, 'src/mijn-afspraken/index.html'),
         kaartweergave: resolve(__dirname, 'src/buddys/kaartweergave/index.html'),

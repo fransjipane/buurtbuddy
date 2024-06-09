@@ -39,6 +39,7 @@ export const getBuddys = async (req, res) => {
     }
     try {
         const [result] = await pool.execute(query,values)
+
         res.status(200).json({
             status: "succes",
             data: {

@@ -7,8 +7,8 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.css"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="../css/styles.css" />
-    <link rel="stylesheet" href="../css/forms.css" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/forms.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -21,8 +21,10 @@
     <title>Login</title>
   </head>
   <body>
-    <header></header>
-    <main>
+    <header>
+      <div class="skiplink"><a href="#main">Naar hoofdinhoud</a></div>
+    </header>
+    <main id="main">
       <div class="container">
         <form action="#" id="loginForm" class="account" novalidate>
           <div>
@@ -53,7 +55,9 @@
             <button type="submit">Bevestig</button>
           </div>
           <div class="container-redirect">
-            <a href="/account/aanmelden.html" class="redirect">Nog geen account? Meld je aan!</a>
+            <a href="/account/aanmelden/index.html" class="redirect"
+              >Nog geen account? Meld je aan!</a
+            >
           </div>
         </form>
       </div>

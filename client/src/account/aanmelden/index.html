@@ -20,8 +20,10 @@
     <title>Aanmelden</title>
   </head>
   <body>
-    <header></header>
-    <main>
+    <header>
+      <div class="skiplink"><a href="#content">Naar hoofdinhoud</a></div>
+    </header>
+    <main id="main">
       <div class="container">
         <form action="#" id="aanmeldenForm" class="account" novalidate>
           <div class="text">
@@ -29,8 +31,7 @@
             <h1 id="registerTitle">Aanmelden</h1>
             <p>Vul je gegevens in om een account te maken</p>
           </div>
-          <div class="summary-container">
-          </div>
+          <div class="summary-container"></div>
           <div>
             <label for="voornaam">
               <span class="field-label">Voornaam</span>
@@ -76,12 +77,7 @@
               <label for="straat">
                 <span class="field-label">Straat</span>
               </label>
-              <input
-                type="text"
-                name="straat"
-                id="straat"
-                required
-              />
+              <input type="text" name="straat" id="straat" required />
             </div>
             <div id="container-housenr">
               <label for="huisnummer">
@@ -139,8 +135,10 @@
             </div>
           </div>
           <div class="container-redirect">
-            <a href="/account/login.html" class="redirect">Heb je al een account? Log in!</a>
-        </div>
+            <a href="/account/login/index.html" class="redirect"
+              >Heb je al een account? Log in!</a
+            >
+          </div>
         </form>
       </div>
     </main>

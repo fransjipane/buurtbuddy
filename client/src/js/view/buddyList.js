@@ -13,10 +13,13 @@ export const loadBuddys = async (searchQuery = "", filterQuery = "", sortQuery =
      if (buddyContainer) buddyContainer.innerHTML = ``;
      if (buddyContainer && buddys.length === 0) {
       buddyContainer.innerHTML = `<p>Er zijn geen zoekresultaten gevonden voor "${decodeURIComponent(searchQuery).replace(/\+/g, " ")}"</p>`
+      if(filterQuery.length > 0 ) buddyContainer.innerHTML = `
+      <p>Er zijn geen zoekresultaten gevonden voor "${decodeURIComponent(searchQuery).replace(/\+/g, " ")}" met filters: ${filterQuery} </p>
+      `
     }
     if(searchQuery.length > 0) {
       buddyListHeader.textContent = `Zoekresultaten: ${buddys.length}`
-    }
+    } 
      if (buddyContainerAdmin) buddyContainerAdmin.innerHTML = ``;
      buddys.forEach((buddy) => {
        if (buddyContainer) {

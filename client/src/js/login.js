@@ -3,5 +3,5 @@ document.querySelector('#loginForm').addEventListener('submit', function(event) 
 
     //eventueel nog authenticatie
 
-    window.location.href = '../buddys/lijstweergave/'; 
+    window.location.href = '../../buddys/lijstweergave/'; 
 });
