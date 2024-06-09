@@ -1,3 +1,5 @@
+import { showValidationErrors } from "../formValidator.js";
+
 export const getAfspraken = async () => {
   return await fetch(`${import.meta.env.VITE_API_URL}/afspraken`)
     .then((response) => {
@@ -20,26 +22,9 @@ export const postAfspraak = async (payload) => {
     },
     body: JSON.stringify(payload),
   })
-    .then((response) => {
-      return response.json();
-    })
-    .then((data) => {
-      console.log(data);
-      if (data.status === "error") {
-        const summaryContainer = document.querySelector(".summary-container");
-        summaryContainer.innerHTML = "<h2>Er is een probleem</h2><ul class='errorSummary'></ul>"
-        const summaryList = document.querySelector(".errorSummary")
-        const li = document.createElement("li")
-        li.innerHTML = `<p>${data.message}</p>`
-        summaryList.appendChild(li)
-      }
-
-      if (data.status === "success") {
-        const form = document.querySelector("form#appointment");
-        form.innerHTML = `
-              <p><em>Bedankt voor je afspraak!</em></p>
-          `;
-      }
-    })
+  .then((response) => response.json())
+  .then((data) => {
+    return data;
+  })
     .catch((err) => console.error(err));
 };

@@ -1,5 +1,6 @@
 import { FormValidator } from "../formValidator.js";
 import { postAfspraak } from "./afsprakenService.js";
+import { showValidationErrors } from "../formValidator.js";
 
 const form = document.querySelector("#appointment");
 const modal = document.querySelector("dialog");
@@ -36,14 +37,14 @@ window.addEventListener("click", (e) => {
   }
 });
 
-const dateInput = document.querySelector("#date")
+const dateInput = document.querySelector("#date");
 
 const today = new Date();
 
 const year = today.getFullYear();
 const month = String(today.getMonth() + 1).padStart(2, "0");
 const day = String(today.getDate()).padStart(2, "0");
-const minDate = `${year}-${month}-${day}`
+const minDate = `${year}-${month}-${day}`;
 
 dateInput.min = minDate;
 
@@ -56,44 +57,21 @@ form.addEventListener("submit", async function (event) {
   const urlParams = new URLSearchParams(window.location.search);
   const buddyID = urlParams.get("id");
 
-  console.log(buddyID)
-
   data.buddys_id = buddyID;
 
   postAfspraak(data)
-    .then(() => {
+  .then((data) => {
+    console.log(data)
+    if (data.status === "success") {
+      form.reset();
+      const originalHTML = form.innerHTML;
+      form.innerHTML = `<p><em>Bedankt voor je afspraak!</em></p>`;
       setTimeout(() => {
-        form.innerHTML = `
-     <div class="summary-container" role="group" tabindex="1" aria-labelledby="errorSummary-heading"></div>
-            <div>
-              <label for="date">
-                <span class="field-label">Datum</span>
-              </label>
-              <input type="date" name="date" id="date" >
-            </div>
-            <div>
-              <label for="time">
-                <span class="field-label">Tijd</span>
-              </label>
-              <select id="time" name="time">
-              <option value="" selected disabled>Kies een tijdstip</option>
-              <option value="11:00">11:00</option>
-              <option value="13:30">13:30</option>
-              <option value="15:00">15:00</option>
-              <option value="17:00">17:00</option>
-              <option value="18:00">18:00</option>
-            </select>
-            </div>
-            <div class="submit-row">
-              <div>
-                <button type="submit">Bevestig</button>
-              </div>
-            </div>
-      `;
         modal.close();
+        form.innerHTML = originalHTML;
       }, 3000);
-    })
-    .catch((err) => console.error(err));
+    } else {
+      showValidationErrors(data.message);
+    }
+  }).catch((err) => console.error(err));
 });
-
-

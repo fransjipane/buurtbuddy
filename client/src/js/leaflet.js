@@ -11,11 +11,6 @@ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
 }).addTo(map);
 
-// Selecteer de kaart en de overlay
-const mapDiv = document.querySelector("#map");
-const overlay = document.querySelector("#overlay");
-
-// Vraag om de huidige locatie van de gebruiker
 if (navigator.geolocation) {
   navigator.geolocation.getCurrentPosition(
     (position) => {
@@ -23,12 +18,11 @@ if (navigator.geolocation) {
       map.setView([latitude, longitude], 13);
 
       const locationMarker = L.AwesomeMarkers.icon({
-        icon: 'user', // Font Awesome icon
-        markerColor: 'red', // kleur van de marker
+        icon: 'user', 
+        markerColor: 'red',
         prefix:"fa"
       });
 
-      // Voeg een marker toe op de huidige locatie
       L.marker([latitude, longitude], {icon: locationMarker})
         .addTo(map)
         .bindPopup("Dit is jouw locatie!")
@@ -43,8 +37,7 @@ if (navigator.geolocation) {
   overlay.style.display = "flex";
 }
 
- // Function to get coordinates from Nominatim
- async function getCoordinates(address) {
+ export const getCoordinates = async function(address) {
   const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(address)}&limit=1&addressdetails=1`;
   try {
       const response = await fetch(url);
@@ -58,8 +51,6 @@ if (navigator.geolocation) {
               lon: data[0].lon,
               display_name: data[0].display_name
           };
-      } else {
-          throw new Error('Address not found');
       }
   } catch (error) {
       console.error('Error fetching the coordinates:', error);
@@ -67,32 +58,29 @@ if (navigator.geolocation) {
   }
 }
 
-// Function to add a marker
-async function addMarker(address, link) {
+export const addMarker = async function(buddy, address) {
   try {
       const coords = await getCoordinates(address);
       const popupContent = `<div class="marker-popup">
-      <p>Voornaam naam</p>
-      <p>Leeftijd: 20 </p>
-      <p>Ondersteunt bij: Sociaal contact</p>
+      <p>${buddy.vnaam} ${buddy.naam}</p>
+      <p>Leeftijd: ${buddy.leeftijd} </p>
+      <p>Ondersteunt bij: ${buddy.type.toLowerCase()}</p>
       </div>
-      <a href="#">Lees meer</a>`;
+      <a href="/buddys/buddy/?id=${buddy.id}">Lees meer</a>`;
 
       const buddyMarker = L.AwesomeMarkers.icon({
-        icon: 'person', // Font Awesome icon
-        markerColor: 'darkblue', // kleur van de marker
+        icon: 'person',
+        markerColor: 'darkblue',
         prefix:"fa"
       });
 
 
       L.marker([coords.lat, coords.lon], {icon: buddyMarker}).addTo(map)
           .bindPopup(popupContent)
-          .openPopup();
       map.setView([coords.lat, coords.lon], 13);
   } catch (error) {
       console.error('Error adding the marker:', error);
   }
 }
 
-// Example usage
-addMarker('Eigenaarsstraat 45, Turnhout, 2460, Belgium', 'https://example.com/eiffel-tower');
+export default map;

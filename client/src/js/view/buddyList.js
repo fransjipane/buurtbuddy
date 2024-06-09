@@ -88,7 +88,7 @@ const createBuddyCardAdmin = function (buddy) {
             </div>
             <div class="type">
               <span class="label">Ondersteunt bij:</span>
-              <span>${buddy.type.toLowerCase()}</span>
+              <span>${buddy.type.toLowerCase().replace("_"," ")}</span>
             </div>
           </div>
           <div class="photo-link">

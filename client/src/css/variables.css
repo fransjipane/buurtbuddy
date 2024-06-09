@@ -20,7 +20,17 @@ body {
   font-family: "Inter", sans-serif;
   margin: 0;
   background-color: var(--bg-light);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
+
+
+main {
+  flex: 1;
+}
+
+
 
 .sr-only {
   clip: rect(1px, 1px, 1px, 1px);
@@ -41,4 +51,29 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+button:focus-visible,
+form button:focus-visible,
+input:focus-visible form input:focus-visible,
+.search-bar button:focus-visible,
+a:focus-visible {
+  outline: 3px solid hsla(220, 100%, 50%, 80%);
+  outline-offset: 0.2rem;
+}
+
+.skiplink a {
+  position: absolute ;
+  overflow: hidden;
+  height: 1px;
+  width: 1px;
+  clip: rect(1px, 1px, 1px, 1px);
+  white-space: nowrap;
+}
+
+.skiplink a:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  clip: auto;
 }

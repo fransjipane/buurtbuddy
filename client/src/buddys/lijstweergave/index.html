@@ -76,63 +76,82 @@
               >Bekijk in kaartweergave</a
             >
             <div class="filter-sort">
-              <button id="filterSort"  aria-expanded="false"><span class="sr-only">Filter en sorteer</span></button>
-              <div class="filter-sort-modal" >
-              <form id="filterForm">
-                <div>
-                  <h3>Filteren</h3>
-                  <h4 class="filter-sort-label">Filter op ondersteuning</h4>
+              <button id="filterSort" aria-expanded="false">
+                <span class="sr-only">Filter en sorteer</span>
+              </button>
+              <div class="filter-sort-modal">
+                <form id="filterForm">
                   <div>
-                    <input
-                      type="checkbox"
-                      name="beweging"
-                      id="beweging"
-                      value="beweging"
-                    />
-                    <label for="beweging">Beweging</label>
+                    <h3>Filteren</h3>
+                    <h4 class="filter-sort-label">Filter op ondersteuning</h4>
+                    <div>
+                      <input
+                        type="checkbox"
+                        name="beweging"
+                        id="beweging"
+                        value="beweging"
+                      />
+                      <label for="beweging">Beweging</label>
+                    </div>
+                    <div>
+                      <input
+                        type="checkbox"
+                        name="sociaalContact"
+                        id="sociaalContact"
+                        value="sociaal_contact"
+                      />
+                      <label for="sociaalContact">Sociaal contact</label>
+                    </div>
+                    <div>
+                      <input
+                        type="checkbox"
+                        name="gezondheid"
+                        id="gezondheid"
+                        value="gezondheid"
+                      />
+                      <label for="gezondheid">Gezondheid</label>
+                    </div>
                   </div>
                   <div>
-                    <input
-                      type="checkbox"
-                      name="sociaalContact"
-                      id="sociaalContact"
-                      value="sociaal_contact"
-                    />
-                    <label for="sociaalContact">Sociaal contact</label>
+                    <h3>Sorteren</h3>
+                    <label for="sortName" class="filter-sort-label"
+                      >Sorteer op naam</label
+                    >
+                    <select name="sortName" id="sortName">
+                      <option value="" disabled>Kies een sorteeroptie</option>
+                      <option value="+naam">Naam oplopend</option>
+                      <option value="-naam">Naam aflopend</option>
+                    </select>
                   </div>
-                  <div>
-                    <input
-                      type="checkbox"
-                      name="gezondheid"
-                      id="gezondheid"
-                      value="gezondheid"
-                    />
-                    <label for="gezondheid">Gezondheid</label>
+                  <div class="submit-row">
+                    <button type="submit">Toepassen</button>
+                    <button id="clearForm" type="button">Wis filters</button>
                   </div>
-                </div>
-                <div>
-                  <h3>Sorteren</h3>
-                  <label for="sortName" class="filter-sort-label"
-                    >Sorteer op naam</label
-                  >
-                  <select name="sortName" id="sortName">
-                    <option value="" disabled>Kies een sorteeroptie</option>
-                    <option value="+naam">Naam oplopend</option>
-                    <option value="-naam">Naam aflopend</option>
-                  </select>
-                </div>
-                <div class="submit-row">
-                  <button type="submit">Toepassen</button>
-                  <button id="clearForm" type="button">Wis filters</button>
-                </div>
-              </form>
-            </div>
+                </form>
+              </div>
             </div>
           </div>
           <ul class="buddy-cards"></ul>
         </section>
       </div>
     </main>
-    <footer></footer>
+    <footer>
+      <div class="container content">
+        <nav>
+          <figure>
+            <img src="/img/Logo.png" alt="Hugging characters icon" />
+          </figure>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/babbelmuur/">Babbelmuur</a></li>
+            <li><a href="/buddys/lijstweergave/">Zoek een Buurtbuddy</a></li>
+            <li>
+              <a href="/mijn-afspraken/">Mijn afspraken</a>
+            </li>
+          </ul>
+        </nav>
+        <small>&copy; Remco Minner - All rights reserved</small>
+      </div>
+    </footer>
   </body>
 </html>

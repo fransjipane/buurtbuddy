@@ -1,5 +1,4 @@
-// Fetch functie om buddy gegevens op te halen
-export const getBuddys = async (searchQuery, filterQuery,sortQuery) => {
+export const getBuddys = async (searchQuery = "", filterQuery = "", sortQuery = "") => {
   return await fetch(`${import.meta.env.VITE_API_URL}/buddys?search=${searchQuery}&filter=${filterQuery}&sort=${sortQuery}`)
     .then((response) => {
       if (response.ok) {
@@ -21,30 +20,10 @@ export const postBuddy = async (payload) => {
     },
     body: JSON.stringify(payload),
   })
-    .then((response) => {
-      return response.json();
-    })
-    .then((data) => {
-      console.log(data);
-      if (data.status === "error") {
-        const summaryContainer = document.querySelector(".summary-container");
-        summaryContainer.innerHTML = "<h2>Er is een probleem</h2><ul class='errorSummary'></ul>"
-        const summaryList = document.querySelector(".errorSummary")
-        const li = document.createElement("li")
-        li.innerHTML = `<p>${data.message}</p>`
-        summaryList.appendChild(li)
-      }
-
-      if (data.status === "success") {
-        const form = document.querySelector("form");
-        form.innerHTML = `
-        <div class="text">
-            <h2 id="registerTitle">Voeg een buddy toe</h2>
-            <p><em>Buddy succesvol toegevoegd!</em></p>
-          </div>
-        `;
-      }
-    })
+  .then((response) => response.json())
+  .then((data) => {
+    return data;
+  })
     .catch((err) => console.error(err));
 };
 

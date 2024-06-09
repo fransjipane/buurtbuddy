@@ -3,14 +3,13 @@ import { getBuddys } from '../controllers/buddy.js';
 import { getBuddy } from '../controllers/buddy.js';
 import { addBuddy } from "../controllers/buddy.js";
 import { deleteBuddy } from "../controllers/buddy.js";
-/* import ... from '../middleware/buddyValidator.js'; */
+import { buddyValidator } from "../middleware/buddyValidator.js";
 
 const buddyRouter = express.Router();
 
 buddyRouter.route("/")
         .get(getBuddys)
-        .post(addBuddy)
-
+        .post(buddyValidator,addBuddy)
 
 buddyRouter.route("/:id")
         .get(getBuddy)

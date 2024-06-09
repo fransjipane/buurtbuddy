@@ -1,6 +1,7 @@
-import { FormValidator } from "../js/formValidator";
-import { postBuddy } from "../js/buddys/buddyService";
-import { getBuddys } from "../js/buddys/buddyService";
+import { FormValidator } from "./formValidator.js";
+import { postBuddy } from "./buddys/buddyService.js";
+import { getBuddys } from "./buddys/buddyService.js";
+import { showValidationErrors } from "./formValidator.js";
 
 const buddyContainer = document.querySelector(".buddy-cards");
 
@@ -84,8 +85,20 @@ form.addEventListener("submit", async function (event) {
 
   data.buddy_sinds = new Date().toISOString().slice(0, 10);
 
-  postBuddy(data).then(() => {
-    form.reset();
+  data.type = data.type.replace(/\s+/g, "_")
+
+  postBuddy(data).then((data) => {
+    if (data.status === "success") {
+      form.reset();
+      form.innerHTML = `
+      <div class="text">
+      <h2>Voeg een buddy toe</h2>
+      <p><em>Buddy succesvol toegevoegd!</em></p>
+      </div>
+      `;
+    } else {
+      showValidationErrors(data.message);
+    }
   })
   .catch(err => console.error(err)) 
-});
+}); 

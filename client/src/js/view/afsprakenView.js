@@ -24,7 +24,7 @@ const createAfspraakCard = function (afspraak) {
          <p class="type" id="type">${afspraak.type.toLowerCase()}</p>
          <p class="time"><span class="date" id="date">${new Date(
            afspraak.datum
-         ).toLocaleDateString()}</span><span class="devider">-</span><span class="time" id="time">${afspraak.tijd}</span></p>
+         ).toLocaleDateString()}</span><span class="devider">-</span><span class="time" id="time">${afspraak.tijd.substring(0,5)}</span></p>
       `;
 
   return li;

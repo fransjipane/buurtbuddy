@@ -1,6 +1,7 @@
 import { FormValidator } from "../formValidator.js";
 import { loadBerichten } from "../view/berichtenView.js";
 import { postBericht } from "./berichtenService.js";
+import { showValidationErrors } from "../formValidator.js";
 
 const form = document.querySelector("#message");
 const modal = document.querySelector("dialog");
@@ -40,7 +41,6 @@ openButton.addEventListener("click", () => {
   modal.showModal();
 });
 
-// "Close" button closes the dialog
 closeButton.addEventListener("click", () => {
   modal.close();
 });
@@ -60,51 +60,19 @@ form.addEventListener("submit", async function (event) {
   data.datum_gepost = new Date().toISOString().slice(0, 10);
   data.tijd_gepost = new Date().toTimeString().slice(0,5)
 
-  postBericht(data).then(() => {
+  postBericht(data).then((data) => {
+    console.log(data)
     loadBerichten();
-    setTimeout(() => {
-      form.innerHTML = `
-      <div class="summary-container" role="group" tabindex="1" aria-labelledby="errorSummary-heading"></div>
-            <div>
-              <label for="vnaam">
-                <span class="field-label">Voornaam</span>
-              </label>
-              <input
-                type="text"
-                name="vnaam"
-                id="vnaam"
-                required
-                autofocus
-                tabindex="0"
-                autocomplete="given-name"
-              />
-            </div>
-            <div>
-              <label for="naam">
-                <span class="field-label">Naam</span>
-              </label>
-              <input
-                type="text"
-                name="naam"
-                id="naam"
-                required
-                autocomplete="family-name"
-              />
-            </div>
-            <div>
-              <label for="bericht">
-                <span class="field-label">Bericht (max 300 characters)</span>
-              </label>
-              <textarea rows="7" cols="50" name="bericht" id="message" required>
-              </textarea>
-            </div>
-            <div class="submit-row">
-              <div>
-                <button type="submit">Verzend</button>
-              </div>
-            </div>
-      `
-      modal.close()
-    },3000)
+    if (data.status === "success") {
+      form.reset();
+      const originalHTML = form.innerHTML;
+      form.innerHTML = `<p><em>Bericht succesvol geplaatst!</em></p>`;
+      setTimeout(() => {
+        modal.close();
+        form.innerHTML = originalHTML;
+      }, 3000);
+    } else {
+      showValidationErrors(data.message);
+    }
   }).catch(err => console.error(err))
 });

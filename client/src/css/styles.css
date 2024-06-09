@@ -17,51 +17,9 @@ h4 {
   color: var(--text-color);
 }
 
-:focus-visible {
-  outline: 3px solid hsla(220, 100%, 50%, 80%);
-  outline-offset: 0.2rem;
-}
-
-.search-bar button:focus-visible {
-  outline: 3px solid hsla(220, 100%, 50%, 80%);
-  outline-offset: 0.2rem;
-}
-
-button:focus-visible {
-  outline: 3px solid hsla(220, 100%, 50%, 80%);
-  outline-offset: 0.2rem;
-}
-
-a:focus-visible {
-  outline: 3px solid hsla(220, 100%, 50%, 80%);
-  outline-offset: 0.2rem;
-}
-
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
-  outline: 3px solid hsla(220, 100%, 50%, 80%);
-  outline-offset: 0.2rem;
-}
-
-.skiplink a {
-  position: absolute;
-  overflow: hidden;
-  height: 1px;
-  width: 1px;
-  clip: rect(1px, 1px, 1px, 1px);
-  white-space: nowrap;
-}
-
-.skiplink a:focus {
-  position: static;
-  width: auto;
-  height: auto;
-  clip: auto;
-}
-
 .container {
   max-width: 90vw;
+  height: 100%;
   margin: auto;
 }
 
@@ -431,7 +389,7 @@ form .redirect:hover {
 
 .container-redirect {
   display: flex;
-  justify-content: center;
+  align-items: center;
   margin-top: 1rem;
 }
 
@@ -676,29 +634,24 @@ h1 {
 
 /* Buddy map view */
 
-.container-map {
-  height: 80vh;
-}
-
-.container-map .buddys-map {
-  position: relative;
+.buddys-map {
   height: 100%;
-  width: 100%;
-  padding-top: 4.2rem;
-}
-.title-alert h1,
-.title-alert p {
-  margin: 0.5rem;
-}
-
-.title-alert p {
-  margin-bottom: 0;
+  position: relative;
 }
 
 #map {
   height: 100%;
-  width: 100%;
-  display: flex;
+  min-height: 35rem;
+  z-index: 1;
+}
+.title-alert {
+  margin: 2rem 0;
+}
+.title-alert h1 {
+  margin: 0;
+}
+.title-alert p {
+  margin: .5rem 0;
 }
 
 #map a {
@@ -709,21 +662,6 @@ h1 {
   background-color: transparent;
 }
 
-#overlay {
-  display: none;
-  width: 100%;
-  height: 100%;
-  justify-content: center;
-  align-items: center;
-  background-color: rgba(0, 0, 0, 0.1);
-  z-index: 1000;
-}
-.overlay-content {
-  max-width: 100%;
-  max-height: 100%;
-  padding: 1.4rem;
-  text-align: center;
-}
 
 /* Appointments */
 
@@ -1141,6 +1079,49 @@ dialog::backdrop {
   margin-right: 0.2rem;
 }
 
+footer {
+  padding: 2rem 0;
+  background-color: var(--accent);
+  margin-top: 3rem;
+
+  nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    figure {
+      width: 20%;
+      max-width: 4rem;
+      max-height: 6rem;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+
+      li a {
+        text-decoration: underline;
+        background-color: transparent;
+        font-weight: 600;
+        font-size: 0.8rem;
+      }
+
+      li a:hover {
+        text-decoration: none;
+        background-color: transparent;
+      }
+    }
+  }
+
+  small {
+    color: var(--bg-light);
+    margin: 0 auto;
+  }
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -1335,6 +1316,28 @@ dialog::backdrop {
     margin-top: auto;
     width: 60%;
   }
+  footer {
+    padding: 2rem 0;
+    background-color: var(--accent);
+
+    .content {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    nav {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      align-items: center;
+
+      ul {
+        margin: 0;
+        flex-direction: row;
+      }
+    }
+  }
 }
 
 @media (min-width: 65rem) {
@@ -1384,10 +1387,6 @@ dialog::backdrop {
 
   .search-bar {
     max-width: 25rem;
-  }
-
-  ul.buddy-cards {
-    grid-template-columns: repeat(3, 1fr);
   }
 
   .appointments ul {

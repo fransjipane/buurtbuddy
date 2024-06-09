@@ -59,7 +59,11 @@
         <nav>
           <ul>
             <li><a class="nav-link" href="/babbelmuur/">Babbelmuur</a></li>
-            <li><a class="nav-link" href="/buddys/lijstweergave/">Zoek een Buurtbuddy</a></li>
+            <li>
+              <a class="nav-link" href="/buddys/lijstweergave/"
+                >Zoek een Buurtbuddy</a
+              >
+            </li>
             <li>
               <a class="nav-link" href="/mijn-afspraken/">Mijn afspraken</a>
             </li>
@@ -74,16 +78,12 @@
           <div class="info-img">
             <div class="buddy-info">
               <h1></h1>
-              <h2 class="about-buddy">
-                Over <span id="buddy-name"></span>:
-              </h2>
-              <p class="description">
-              
-              </p>
+              <h2 class="about-buddy">Over <span id="buddy-name"></span>:</h2>
+              <p class="description"></p>
             </div>
             <div class="buddy-image">
               <figure>
-                <img src="${buddyInfo.afbeelding}" alt="Portretfoto van ">
+                <img src="${buddyInfo.afbeelding}" alt="Portretfoto van " />
               </figure>
             </div>
           </div>
@@ -110,7 +110,9 @@
             </div>
           </div>
           <div class="button-container">
-            <button class="maak-afspraak" id="modalButton">Maak een afspraak</button>
+            <button class="maak-afspraak" id="modalButton">
+              Maak een afspraak
+            </button>
           </div>
         </section>
         <dialog>
@@ -120,30 +122,33 @@
               <h2></h2>
               <h3>Afspraak met</h3>
             </hgroup>
-            <p>
-              Kies een datum en tijd om een afspraak te maken
-            </p>
+            <p>Kies een datum en tijd om een afspraak te maken</p>
           </div>
           <form id="appointment" novalidate>
-            <div class="summary-container" role="group" tabindex="1" aria-labelledby="errorSummary-heading"></div>
+            <div
+              class="summary-container"
+              role="group"
+              tabindex="1"
+              aria-labelledby="errorSummary-heading"
+            ></div>
             <div>
               <label for="datum">
                 <span class="field-label">Datum</span>
               </label>
-              <input type="date" name="datum" id="date" >
+              <input type="date" name="datum" id="date" />
             </div>
             <div>
               <label for="tijd">
                 <span class="field-label">Tijd</span>
               </label>
               <select id="time" name="tijd">
-              <option value="" selected disabled>Kies een tijdstip</option>
-              <option value="11:00">11:00</option>
-              <option value="13:30">13:30</option>
-              <option value="15:00">15:00</option>
-              <option value="17:00">17:00</option>
-              <option value="18:00">18:00</option>
-            </select>
+                <option value="" selected disabled>Kies een tijdstip</option>
+                <option value="11:00">11:00</option>
+                <option value="13:30">13:30</option>
+                <option value="15:00">15:00</option>
+                <option value="17:00">17:00</option>
+                <option value="18:00">18:00</option>
+              </select>
             </div>
             <div class="submit-row">
               <div>
@@ -154,6 +159,23 @@
         </dialog>
       </div>
     </main>
-    <footer></footer>
+    <footer>
+      <div class="container content">
+        <nav>
+          <figure>
+            <img src="/img/Logo.png" alt="Hugging characters icon" />
+          </figure>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/babbelmuur/">Babbelmuur</a></li>
+            <li><a href="/buddys/lijstweergave/">Zoek een Buurtbuddy</a></li>
+            <li>
+              <a href="/mijn-afspraken/">Mijn afspraken</a>
+            </li>
+          </ul>
+        </nav>
+        <small>&copy; Remco Minner - All rights reserved</small>
+      </div>
+    </footer>
   </body>
 </html>

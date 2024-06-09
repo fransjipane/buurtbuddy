@@ -25,11 +25,15 @@
       integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
       crossorigin=""
     />
-    <script src="https://kit.fontawesome.com/e6eb08871b.js" crossorigin="anonymous"></script>
+    <script
+      src="https://kit.fontawesome.com/e6eb08871b.js"
+      crossorigin="anonymous"
+    ></script>
     <link rel="icon" href="/img/Logo.png" />
     <script src="/js/hamburger.js" type="module"></script>
     <script type="module" src="/js/search.js"></script>
     <script src="/js/leaflet.js" type="module"></script>
+    <script type="module" src="/js/view/buddyMap.js"></script>
     <title>Buurtbuddy</title>
   </head>
   <body>
@@ -75,7 +79,7 @@
       </div>
     </header>
     <main id="main">
-      <div class="container container-map">
+      <div class="container">
         <section class="buddys-map">
           <div class="title-alert">
             <h1>Zoek een Buddy</h1>
@@ -84,23 +88,31 @@
               geduld te hebben. Zorg ook dat je browser toegang heeft tot je
               locatie.
             </p>
-            <a href="/buddys/lijstweergave/" class="view-switch"
-              >Bekijk in lijstweergave</a
-            >
+            <a href="/buddys/lijstweergave/" class="view-switch">
+              Bekijk in lijstweergave
+            </a>
           </div>
           <div id="map"></div>
-          <div id="overlay">
-            <div class="overlay-content">
-              <h2>Geen toegang tot locatie</h2>
-              <p>
-                Buurtbuddy heeft toegang nodig tot je locatie om de nodige
-                gegevens op te halen
-              </p>
-            </div>
-          </div>
         </section>
       </div>
     </main>
-    <footer></footer>
+    <footer>
+      <div class="container content">
+        <nav>
+          <figure>
+            <img src="/img/Logo.png" alt="Hugging characters icon" />
+          </figure>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/babbelmuur/">Babbelmuur</a></li>
+            <li><a href="/buddys/lijstweergave/">Zoek een Buurtbuddy</a></li>
+            <li>
+              <a href="/mijn-afspraken/">Mijn afspraken</a>
+            </li>
+          </ul>
+        </nav>
+        <small>&copy; Remco Minner - All rights reserved</small>
+      </div>
+    </footer>
   </body>
 </html>

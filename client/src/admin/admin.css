@@ -242,7 +242,6 @@ form button {
   background-color: var(--accent);
   padding: 0.7rem 2rem;
   color: var(--bg-light);
-  border-radius: 2.25rem;
   border: unset;
   transition: all ease-in-out 0.3s;
   width: 100%;

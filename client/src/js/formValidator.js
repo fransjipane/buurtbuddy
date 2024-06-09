@@ -81,12 +81,12 @@ export class FormValidator {
     const summaryContainer = document.querySelector("form .summary-container");
     summaryContainer.setAttribute("role", "group");
     summaryContainer.setAttribute("tabindex", "1");
-    summaryContainer.setAttribute("aria-labelledby","errorSummary-heading")
+    summaryContainer.setAttribute("aria-labelledby", "errorSummary-heading");
     summaryContainer.focus();
 
     const summaryHeader = document.createElement("h2");
     summaryHeader.textContent = "Er is een probleem";
-    summaryHeader.id = "errorSummary-heading"
+    summaryHeader.id = "errorSummary-heading";
     summaryContainer.appendChild(summaryHeader);
 
     const summaryList = document.createElement("ul");
@@ -104,7 +104,7 @@ export class FormValidator {
 
   resetSummary() {
     const summaryList = document.querySelector(".errorSummary");
-    const summaryHeader = document.querySelector(".summary-container h2")
+    const summaryHeader = document.querySelector(".summary-container h2");
     if (!summaryList) return;
     summaryList.remove();
     summaryHeader.remove();
@@ -123,4 +123,22 @@ export class FormValidator {
   }
 }
 
-export default FormValidator
+const createSummaryLi = function (errorMessage) {
+  const summaryList = document.querySelector(".errorSummary");
+  const li = document.createElement("li");
+  li.innerHTML = `<p>${errorMessage.toUpperCase()}</p>`;
+  summaryList.appendChild(li);
+};
+
+export const showValidationErrors = function (errors) {
+  const summaryContainer = document.querySelector(".summary-container");
+  summaryContainer.innerHTML =
+    "<h2>Er is een probleem</h2><ul class='errorSummary'></ul>";
+  if (errors instanceof Array) {
+    errors.forEach((error) => {
+      createSummaryLi(error);
+    });
+  } else createSummaryLi(errors);
+};
+
+export default FormValidator;

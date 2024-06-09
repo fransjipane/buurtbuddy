@@ -3,12 +3,10 @@ import { pool } from '../db.js'
 export const getBuddys = async (req, res) => {
     const { search, filter, sort } = req.query;
     
-    // Basis SQL-query om alle buddies op te halen
     let query = 'SELECT * FROM buddys';
     let values = [];
     let conditions = [];
 
-    // Zoekparameter
     if (search) {
         const searchVnaam = search.split("+")[0];
         const searchNaam = search.split("+")[1];
@@ -18,7 +16,6 @@ export const getBuddys = async (req, res) => {
         values.push(`%${searchVnaam}%`, `%${searchNaam}%`,`%${search}`, `%${searchNaamReverse}%`, `%${searchVnaamReverse}%`);
     }
 
-    // Type filter
     if (filter) {
         const typeValues = filter.split(',');
         const typeConditions = typeValues.map(() => 'type = ?').join(' OR ');
@@ -26,12 +23,10 @@ export const getBuddys = async (req, res) => {
         values.push(...typeValues);
     }
 
-    // Voeg WHERE clausule toe als er voorwaarden zijn
     if (conditions.length > 0) {
         query += ' WHERE ' + conditions.join(' AND ');
     }
 
-    // Sorteeroptie
     if (sort === '+naam') {
         query += ' ORDER BY vnaam ASC, naam ASC';
     } else if (sort === '-naam') {

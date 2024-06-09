@@ -27,7 +27,7 @@ const createBerichtCard = function (bericht) {
                   bericht.datum_gepost
                 ).toLocaleDateString()}</span
                 ><span class="devider">-</span
-                ><span class="time" id="time">${bericht.tijd_gepost}</span>
+                ><span class="time" id="time">${bericht.tijd_gepost.substring(0,5)}</span>
               </p>
             </li>
       `;
