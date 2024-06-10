@@ -82,20 +82,19 @@
         <dialog>
           <div class="modal-header">
             <button id="closeModal"><span></span><span></span></button>
-            <hgroup>
+            <div>
               <h2>Babbelmuur</h2>
               <h3>Nieuw bericht op de</h3>
-            </hgroup>
+            </div>
             <p>
               Plaats een bericht op de babbelmuur voor de mensen in jouw buurt.
             </p>
           </div>
-          <form id="message" novalidate>
+          <form id="messageForm" novalidate>
             <div
               class="summary-container"
               role="group"
               tabindex="1"
-              aria-labelledby="errorSummary-heading"
             ></div>
             <div>
               <label for="vnaam">
@@ -127,7 +126,7 @@
               <label for="bericht">
                 <span class="field-label">Bericht (max 300 characters)</span>
               </label>
-              <textarea rows="7" cols="50" name="bericht" id="message" required>
+              <textarea rows="7" cols="50" name="bericht" id="bericht" required>
               </textarea>
             </div>
             <div class="submit-row">

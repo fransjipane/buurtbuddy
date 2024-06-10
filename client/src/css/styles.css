@@ -927,7 +927,7 @@ dialog {
       margin: 0.3rem 0;
     }
 
-    hgroup {
+    div {
       display: flex;
       flex-direction: column-reverse;
       height: fit-content;
@@ -1142,6 +1142,10 @@ footer {
     color: var(--bg-light);
     margin: 0 auto;
   }
+}
+
+.landing-footer {
+  margin-top: 0;
 }
 
 @keyframes showDown {

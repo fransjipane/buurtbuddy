@@ -77,7 +77,7 @@
         <section class="buddy">
           <div class="info-img">
             <div class="buddy-info">
-              <h1></h1>
+              <h1>Name</h1>
               <h2 class="about-buddy">Over <span id="buddy-name"></span>:</h2>
               <p class="description"></p>
             </div>
@@ -118,10 +118,10 @@
         <dialog>
           <div class="modal-header">
             <button id="closeModal"><span></span><span></span></button>
-            <hgroup>
-              <h2></h2>
+            <div>
+              <h2>Name</h2>
               <h3>Afspraak met</h3>
-            </hgroup>
+            </div>
             <p>Kies een datum en tijd om een afspraak te maken</p>
           </div>
           <form id="appointment" novalidate>
@@ -129,19 +129,18 @@
               class="summary-container"
               role="group"
               tabindex="1"
-              aria-labelledby="errorSummary-heading"
             ></div>
             <div>
               <label for="datum">
                 <span class="field-label">Datum</span>
               </label>
-              <input type="date" name="datum" id="date" />
+              <input type="date" name="datum" id="datum" />
             </div>
             <div>
               <label for="tijd">
                 <span class="field-label">Tijd</span>
               </label>
-              <select id="time" name="tijd">
+              <select id="tijd" name="tijd">
                 <option value="" selected disabled>Kies een tijdstip</option>
                 <option value="11:00">11:00</option>
                 <option value="13:30">13:30</option>

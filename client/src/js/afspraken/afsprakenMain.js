@@ -13,12 +13,12 @@ const formValidator = new FormValidator(form);
 console.log(form);
 
 formValidator.addValidator({
-  name: "date",
+  name: "datum",
   method: (field) => field.value.trim().length > 0,
   message: "Datum is een verplicht veld",
 });
 formValidator.addValidator({
-  name: "time",
+  name: "tijd",
   method: (field) => field.value.trim().length > 0,
   message: "Tijd is een verplicht veld",
 });
@@ -38,7 +38,7 @@ window.addEventListener("click", (e) => {
   }
 });
 
-const dateInput = document.querySelector("#date");
+const dateInput = document.querySelector("#datum");
 
 const today = new Date();
 

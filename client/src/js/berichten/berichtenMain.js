@@ -3,7 +3,7 @@ import { loadBerichten } from "../view/berichtenView.js";
 import { postBericht } from "./berichtenService.js";
 import { showValidationErrors } from "../formValidator.js";
 
-const form = document.querySelector("#message");
+const form = document.querySelector("#messageForm");
 const modal = document.querySelector("dialog");
 const modalHeader = document.querySelector(".modal-header")
 const openButton = document.querySelector("#modalButton");
@@ -27,13 +27,13 @@ formValidator.addValidator({
 });
 
 formValidator.addValidator({
-  name: "message",
+  name: "bericht",
   method: (field) => field.value.trim().length > 0,
   message: "Bericht is een verplicht veld",
 });
 
 formValidator.addValidator({
-  name: "message",
+  name: "bericht",
   method: (field) => field.value.length <= 350,
   message: "Bericht mag maximaal 300 characters bevatten",
 });
