@@ -25,6 +25,7 @@ h4 {
 
 header {
   position: sticky;
+  width: 100%;
   top: 0;
   z-index: 999;
   box-shadow: 0 0 5px 3px rgba(0, 0, 0, 0.3);
@@ -516,11 +517,15 @@ header button span:last-child:not(.icon span:last-child) {
 }
 
 .hamburger-container nav {
-  display: none;
+  height: 0;
+  visibility: hidden;
+  animation: showUp 0.3s;
 }
 
 .menu-open nav {
-  display: block;
+  height: 100%;
+  animation: showDown 0.3s;
+  visibility: visible;
 }
 
 .hamburger-container nav ul {
@@ -651,7 +656,7 @@ h1 {
   margin: 0;
 }
 .title-alert p {
-  margin: .5rem 0;
+  margin: 0.5rem 0;
 }
 
 #map a {
@@ -661,7 +666,6 @@ h1 {
 #map a:not(.leaflet-control-zoom-in, .leaflet-control-zoom-out) {
   background-color: transparent;
 }
-
 
 /* Appointments */
 
@@ -1128,6 +1132,40 @@ footer {
   }
 }
 
+@keyframes showDown {
+  0% {
+    height: 100%;
+    opacity: 0;
+    margin-top: -150px;
+  }
+  60% {
+    height: 100%;
+    margin-top: 0;
+    opacity: 0;
+  }
+  100% {
+    height: 0%;
+    opacity: 1;
+  }
+}
+
+@keyframes showUp {
+  0% {
+    height: 0%;
+    margin-top: 0px;
+    opacity: 1;
+  }
+  40% {
+    height: 100%;
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+    height: 100%;
+    margin-top: -150px;
+  }
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -1366,6 +1404,8 @@ footer {
 
   .hamburger-container nav {
     display: flex;
+    height: 100%;
+    visibility: visible;
     align-items: center;
     height: fit-content;
     animation: none;
