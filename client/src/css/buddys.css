@@ -19,7 +19,7 @@
     list-style-type: none;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(18rem, 30rem));
+    grid-template-columns: repeat(1,1fr);
     gap: 1.5rem;
     margin: 0;
     width: 100%;
@@ -34,8 +34,9 @@
     flex-direction: row;
     gap: 1rem;
     justify-content: space-between;
+    min-width: 18rem;
+    width: 100%;
     max-width: 30rem;
-    max-height: fit-content;
     position: relative;
     transition: background-color ease-in-out 0.3s;
   }
@@ -148,9 +149,22 @@
     cursor: pointer;
   }
 
-  @media (min-width: 65rem) {
-    .buddys {
-      align-items: flex-start;
+  @media (min-width: 40em) {
+    ul.buddy-cards {
+      grid-template-columns: repeat(2,1fr);
+    }
+  }
+
+  @media (min-width: 70rem) {
+
+    ul.buddy-cards {
+      grid-template-columns: repeat(3,1fr);
     }
 
+   }
+
+   @media (min-width: 140rem) {
+    ul.buddy-cards {
+      grid-template-columns: repeat(4,1fr);
+    }
    }
