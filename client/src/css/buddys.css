@@ -19,7 +19,7 @@
     list-style-type: none;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 30rem));
     gap: 1.5rem;
     margin: 0;
     width: 100%;
@@ -34,7 +34,6 @@
     flex-direction: row;
     gap: 1rem;
     justify-content: space-between;
-    width: 100%;
     max-width: 30rem;
     max-height: fit-content;
     position: relative;
@@ -150,7 +149,8 @@
   }
 
   @media (min-width: 65rem) {
-    ul.buddy-cards {
-       grid-template-columns: repeat(auto-fit, 1fr);
-     }
+    .buddys {
+      align-items: flex-start;
+    }
+
    }
