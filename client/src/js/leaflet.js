@@ -1,11 +1,11 @@
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
-import 'leaflet.awesome-markers/dist/leaflet.awesome-markers.css'; // Importeer de CSS
-import 'leaflet.awesome-markers/dist/leaflet.awesome-markers'; // Importeer de bibliotheek
-// Maak een kaart en stel de standaard zichtpositie in
+import 'leaflet.awesome-markers/dist/leaflet.awesome-markers.css';
+import 'leaflet.awesome-markers/dist/leaflet.awesome-markers';
+import {encode} from "html-entities";
+
 const map = L.map("map");
 
-// Voeg een OpenStreetMap-tegellaag toe
 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
   attribution:
     '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
@@ -62,11 +62,11 @@ export const addMarker = async function(buddy, address) {
   try {
       const coords = await getCoordinates(address);
       const popupContent = `<div class="marker-popup">
-      <p>${buddy.vnaam} ${buddy.naam}</p>
-      <p>Leeftijd: ${buddy.leeftijd} </p>
-      <p>Ondersteunt bij: ${buddy.type.toLowerCase()}</p>
+      <p>${encode(buddy.vnaam)} ${encode(buddy.naam)}</p>
+      <p>Leeftijd: ${encode(buddy.leeftijd)} </p>
+      <p>Ondersteunt bij: ${encode(buddy.type.toLowerCase().replace("_"," "))}</p>
       </div>
-      <a href="/buddys/buddy/?id=${buddy.id}">Lees meer</a>`;
+      <a href="/buddys/buddy/?id=${encode(buddy.id)}">Lees meer</a>`;
 
       const buddyMarker = L.AwesomeMarkers.icon({
         icon: 'person',

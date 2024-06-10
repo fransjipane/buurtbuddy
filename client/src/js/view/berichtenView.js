@@ -1,4 +1,5 @@
 import { getBerichten } from "../berichten/berichtenService";
+import {encode} from "html-entities";
 
 const berichtenContainer = document.querySelector(".messages ul");
 
@@ -18,16 +19,16 @@ const createBerichtCard = function (bericht) {
   const li = document.createElement("li");
 
   li.innerHTML = `
-       <h2>${bericht.vnaam} ${bericht.naam}</h2>
+       <h2>${encode(bericht.vnaam)} ${encode(bericht.naam)}</h2>
               <p class="message">
-               ${bericht.bericht}
+               ${encode(bericht.bericht)}
               </p>
               <p class="time">
-                <span class="date" id="date">${new Date(
+                <span class="date" id="date">${encode(new Date(
                   bericht.datum_gepost
-                ).toLocaleDateString()}</span
+                ).toLocaleDateString())}</span
                 ><span class="devider">-</span
-                ><span class="time" id="time">${bericht.tijd_gepost.substring(0,5)}</span>
+                ><span class="time" id="time">${encode(bericht.tijd_gepost.substring(0,5))}</span>
               </p>
             </li>
       `;

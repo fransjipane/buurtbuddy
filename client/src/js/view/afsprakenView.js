@@ -1,4 +1,5 @@
 import { getAfspraken } from "../afspraken/afsprakenService";
+import {encode} from "html-entities";
 
 const afsprakenContainer = document.querySelector(".appointments ul");
 
@@ -18,13 +19,13 @@ const createAfspraakCard = function (afspraak) {
   const li = document.createElement("li");
 
   li.innerHTML = `
-       <h2><a href="/buddys/buddy/?id=${afspraak.buddys_id}">${
-    afspraak.vnaam
-  } ${afspraak.naam}</a></h2>
-         <p class="type" id="type">${afspraak.type.toLowerCase()}</p>
-         <p class="time"><span class="date" id="date">${new Date(
+       <h2><a href="/buddys/buddy/?id=${encode(afspraak.buddys_id)}">${
+    encode(afspraak.vnaam)
+  } ${encode(afspraak.naam)}</a></h2>
+         <p class="type" id="type">${encode(afspraak.type.toLowerCase().replace("_"," "))}</p>
+         <p class="time"><span class="date" id="date">${encode(new Date(
            afspraak.datum
-         ).toLocaleDateString()}</span><span class="devider">-</span><span class="time" id="time">${afspraak.tijd.substring(0,5)}</span></p>
+         ).toLocaleDateString())}</span><span class="devider">-</span><span class="time" id="time">${encode(afspraak.tijd.substring(0,5))}</span></p>
       `;
 
   return li;

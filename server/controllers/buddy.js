@@ -13,7 +13,7 @@ export const getBuddys = async (req, res) => {
         const searchVnaamReverse = search.split("+")[0]
         const searchNaamReverse = search.split("+")[0]
         conditions.push('(vnaam LIKE ? OR naam LIKE ? OR type LIKE ? OR naam LIKE ? OR vnaam LIKE ?)');
-        values.push(`%${searchVnaam}%`, `%${searchNaam}%`,`%${search}`, `%${searchNaamReverse}%`, `%${searchVnaamReverse}%`);
+        values.push(`%${searchVnaam}%`, `%${searchNaam}%`,`%${search}%`, `%${searchNaamReverse}%`, `%${searchVnaamReverse}%`);
     }
 
     if (filter) {

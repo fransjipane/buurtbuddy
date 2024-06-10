@@ -1,3 +1,5 @@
+import {encode} from "html-entities";
+
 const urlParams = new URLSearchParams(window.location.search);
 const cardId = urlParams.get('id');
 
@@ -23,21 +25,21 @@ fetch(`${import.meta.env.VITE_API_URL}/buddys/${cardId}`)
       buddyContainer.innerHTML = `<p>${data.message}</p>`
     }
 
-    h1.textContent = buddyInfo.vnaam + " " + buddyInfo.naam
-    h2.textContent = buddyInfo.vnaam + " " + buddyInfo.naam
-    span.textContent = buddyInfo.vnaam
-    description.textContent = buddyInfo.beschrijving
-    img.src = buddyInfo.afbeelding;
-    img.alt = `Portretfoto van ${buddyInfo.vnaam}`
-    imgDiv.style.backgroundImage = `url(${buddyInfo.afbeelding})`
-    adress.textContent = buddyInfo.straat + " " + buddyInfo.huisnummer + " " + buddyInfo.gemeente + " " + buddyInfo.postcode
-    age.textContent = buddyInfo.leeftijd
-    type.textContent = buddyInfo.type.toLowerCase()
-    date.textContent = new Date(buddyInfo.buddy_sinds).toLocaleDateString()
+    h1.textContent = encode(buddyInfo.vnaam) + " " + encode(buddyInfo.naam)
+    h2.textContent = encode(buddyInfo.vnaam) + " " + encode(buddyInfo.naam)
+    span.textContent = encode(buddyInfo.vnaam)
+    description.textContent = encode(buddyInfo.beschrijving)
+    img.src = encode(buddyInfo.afbeelding);
+    img.alt = `Portretfoto van ${encode(buddyInfo.vnaam)}`
+    imgDiv.style.backgroundImage = `url(${encode(buddyInfo.afbeelding)})`
+    adress.textContent = encode(buddyInfo.straat) + " " + encode(buddyInfo.huisnummer) + " " + buddyInfo.gemeente + " " + buddyInfo.postcode
+    age.textContent = encode(buddyInfo.leeftijd)
+    type.textContent = encode(buddyInfo.type.toLowerCase().replace("_"," "))
+    date.textContent = encode(new Date(buddyInfo.buddy_sinds).toLocaleDateString())
 
 
     if (window.innerWidth <= 768) {
-        document.querySelector('.buddy-image ').style.backgroundImage = `url(${buddyInfo.afbeelding})`;
+        document.querySelector('.buddy-image ').style.backgroundImage = `url(${encode(buddyInfo.afbeelding)})`;
       }
 
   })
@@ -51,7 +53,6 @@ const closeButton = document.querySelector("#closeModal");
     modal.showModal();
   });
   
-  // "Close" button closes the dialog
   closeButton.addEventListener("click", () => {
     modal.close();
   });

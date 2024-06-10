@@ -1,5 +1,6 @@
 import { deleteBuddy } from "../buddys/buddyService";
 import { getBuddys } from "../buddys/buddyService";
+import {encode} from "html-entities";
 
 const buddyContainer = document.querySelector(
   ".buddy-cards:not(.buddy-cards-admin)"
@@ -39,29 +40,29 @@ const createBuddyCardDefault = function (buddy) {
   li.innerHTML = `
         <div class="info">
           <div class="name">
-            <h2>${buddy.vnaam} ${buddy.naam}</h2>
+            <h2>${encode(buddy.vnaam)} ${encode(buddy.naam)}</h2>
           </div>
           <div class="adres">
             <span class="label">Adres:</span>
-            <span>${buddy.straat} ${buddy.huisnummer} ${buddy.gemeente} ${
-    buddy.postcode
+            <span>${encode(buddy.straat)} ${encode(buddy.huisnummer)} ${encode(buddy.gemeente)} ${
+    encode(buddy.postcode)
   }</span>
           </div>
           <div class="age">
             <span class="label">Leeftijd:</span>
-            <span>${buddy.leeftijd}</span>
+            <span>${encode(buddy.leeftijd)}</span>
           </div>
           <div class="type">
             <span class="label">Ondersteunt bij:</span>
-            <span>${buddy.type.toLowerCase().replace("_"," ")}</span>
+            <span>${encode(buddy.type.toLowerCase().replace("_"," "))}</span>
           </div>
         </div>
         <div class="photo-link">
           <figure>
-            <img src="${buddy.afbeelding}" alt="Portretfoto van ${buddy.vnaam}">
+            <img src="${encode(buddy.afbeelding)}" alt="Portretfoto van ${encode(buddy.vnaam)}">
           </figure>
-          <a href="/buddys/buddy/?id=${buddy.id}" class="read-more">Lees meer</a>
-          <a href="/buddys/buddy/?id=${buddy.id}" class="overlay-link">Lees meer</a>
+          <a href="/buddys/buddy/?id=${encode(buddy.id)}" class="read-more">Lees meer</a>
+          <a href="/buddys/buddy/?id=${encode(buddy.id)}" class="overlay-link">Lees meer</a>
         </div>
       `;
 
@@ -74,27 +75,27 @@ const createBuddyCardAdmin = function (buddy) {
   li.innerHTML = `
           <div class="info">
             <div class="name">
-              <h2>${buddy.vnaam} ${buddy.naam}</h2>
+              <h2>${encode(buddy.vnaam)} ${encode(buddy.naam)}</h2>
             </div>
             <div class="adres">
               <span class="label">Adres:</span>
-              <span>${buddy.straat} ${buddy.huisnummer} ${buddy.gemeente} ${
-    buddy.postcode
+              <span>${encode(buddy.straat)} ${encode(buddy.huisnummer)} ${encode(buddy.gemeente)} ${
+    encode(buddy.postcode)
   }</span>
             </div>
             <div class="age">
               <span class="label">Leeftijd:</span>
-              <span>${buddy.leeftijd}</span>
+              <span>${encode(buddy.leeftijd)}</span>
             </div>
             <div class="type">
               <span class="label">Ondersteunt bij:</span>
-              <span>${buddy.type.toLowerCase().replace("_"," ")}</span>
+              <span>${encode(buddy.type.toLowerCase().replace("_"," "))}</span>
             </div>
           </div>
           <div class="photo-link">
             <figure>
-              <img src="${buddy.afbeelding}" alt="Portretfoto van ${
-    buddy.vnaam
+              <img src="${encode(buddy.afbeelding)}" alt="Portretfoto van ${
+    encode(buddy.vnaam)
   }">
             </figure>
             <button class="read-more" id="delete-buddy"><span class="sr-only">Verwijder buddy</span></button>

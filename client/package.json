@@ -12,6 +12,7 @@
     "vite": "^5.2.0"
   },
   "dependencies": {
+    "html-entities": "^2.5.2",
     "leaflet": "^1.9.4",
     "leaflet.awesome-markers": "^2.0.5"
   }
